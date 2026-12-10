@@ -4,7 +4,7 @@
   "private": true,
   "description": "MİHRA: namaz vakitleri, kıble, zikir, Kur’an ve dinî bilgiler",
   "scripts": {
-    "build": "node scripts/build-www.js",
+    "build": "node scripts/gen-legal.js && node scripts/build-www.js",
     "android": "npm run build && npx cap sync android",
     "apk": "npm run android && cd android && gradlew.bat assembleDebug"
   },
