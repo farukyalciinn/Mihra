@@ -84,11 +84,15 @@ case 'deldua':if(confirm('Bu dua silinsin mi?')){S.custom.splice(+v,1);save();go
 case 'qv':U.qv=v;return go();
 case 'fsm':U.fs=Math.max(16,U.fs-2);return go();
 case 'fsp':U.fs=Math.min(40,U.fs+2);return go();
-case 'surah':return openSurah(+v);
+case 'page':return openPage(+v);
+case 'jz':U.jz=U.jz===+v?0:+v;return go();
+case 'dcat':U.dcat=v;U.dopen=-1;return go();
+case 'dopen':U.dopen=U.dopen===+v?-1:+v;return go();
+case 'dplay':return duaPlay(+v);
 case 'rclose':qStop();U.reader=0;return go();
 case 'qtog':return qToggle();
-case 'qplay':return qPlay(U.reader,+v);
-case 'retry':delete Q.cache[+v];return openSurah(+v);
+case 'qplay':{const p=v.split(':');return qStart(+p[0],+p[1],{follow:true})}
+case 'retry':delete Q.pg[+v];return openPage(+v);
 case 'meal':S.meal=!S.meal;save();return go();
 case 'bm':tog('bookmarks',S.page);return go();
 case 'juz':S.page=starts[+v-1];save();return go();
@@ -101,6 +105,6 @@ case 'lsave':tog('savedLessons',v);return go();
 case 'ldone':tog('completed',v);return go();
 }});
 document.addEventListener('change',e=>{if(e.target.id==='wimg'&&e.target.files&&e.target.files[0]){const im=new Image();im.onload=()=>{U.wimg=im;U.wst='foto';R()};im.src=URL.createObjectURL(e.target.files[0])}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='wcol'){S.wp.color=t.value;save();drawWall($('#wall'),U.wst);return}if(t.dataset&&t.dataset.f){U.draft[t.dataset.f]=t.value}else if(t.id==='before'){S.np.before=+t.value;save()}else if(t.id==='dtime'){S.dn.time=t.value;save()}else if(t.id==='cs'){U.pc=null;U.cityRes=[];U.cityMsg='';$('#cl').innerHTML=countryList(t.value);const c=$('#cts');if(c){c.disabled=true;c.value='';$('#ctl').innerHTML=''}}else if(t.id==='cts'){citySearch(t.value)}else if(t.id==='lq'){U.lq=t.value;U.lesson='';$('#ll').innerHTML=lessonList()}else if(t.id==='sq'){U.query=t.value;$('#sl').innerHTML=sureList()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='wcol'){S.wp.color=t.value;save();drawWall($('#wall'),U.wst);return}if(t.dataset&&t.dataset.f){U.draft[t.dataset.f]=t.value}else if(t.id==='before'){S.np.before=+t.value;save()}else if(t.id==='dtime'){S.dn.time=t.value;save()}else if(t.id==='cs'){U.pc=null;U.cityRes=[];U.cityMsg='';$('#cl').innerHTML=countryList(t.value);const c=$('#cts');if(c){c.disabled=true;c.value='';$('#ctl').innerHTML=''}}else if(t.id==='cts'){citySearch(t.value)}else if(t.id==='lq'){U.lq=t.value;U.lesson='';$('#ll').innerHTML=lessonList()}else if(t.id==='sq'){U.query=t.value}});
 setInterval(()=>{try{tick2();if(U.settings&&U.stab==='Duvar Kağıdı'&&WS!==slot()){WS=slot();drawWall($('#wall'),U.wst);const p=document.querySelector('#sheet .c.sm b');if(p)p.textContent=nextSoz()}}catch(e){}const n=nextP(),c=$('#cd');if(n&&c){c.textContent=n.left;$('#cdn').textContent=n.time+' · Namaza kalan süre'}},1000);
 R();if(U.stage===3){ensurePages();loadTimes();silentLoc();if(!iosPerm)compass()}

@@ -1,6 +1,6 @@
 /* ---- Bildirim altyapısı ---- */
 const doy=(t=new Date())=>Math.floor((t-new Date(t.getFullYear(),0,0))/864e5);
-function dailyContent(k,dt){const d=doy(dt);if(k==='ayet'){const a=AYET[d%AYET.length];return ['Günün Ayeti',a[1]+' ('+a[2]+')']}if(k==='hadis'){const h=HADIS[d%HADIS.length];return ['Günün Hadisi',h[0]+' ('+h[1]+')']}if(k==='esma'){const e=ESMA[d%ESMA.length];return ['Esmaül Hüsna',e[1]+' — '+e[2]]}const u=D.duas[d%D.duas.length];return ['Günün Duası',u.name+': '+u.meaning]}
+function dailyContent(k,dt){const d=doy(dt);if(k==='ayet'){const a=AYET[d%AYET.length];return ['Günün Ayeti',a[1]+' ('+a[2]+')']}if(k==='hadis'){const h=HADIS[d%HADIS.length];return ['Günün Hadisi',h[0]+' ('+h[1]+')']}if(k==='esma'){const e=ESMA[d%ESMA.length];return ['Esmaül Hüsna',e[1]+' — '+e[2]]}const L=DUA.filter(x=>x.c!=='Dua Sureleri'&&!x.x),u=L[d%L.length];return ['Günün Duası',u.n+': '+u.m]}
 let AC;function tone(f,t0,d,g){const c=AC,o=c.createOscillator(),v=c.createGain(),s=c.currentTime+t0;o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0.0001,s);v.gain.linearRampToValueAtTime(g||0.2,s+0.02);v.gain.exponentialRampToValueAtTime(0.001,s+d);o.connect(v);v.connect(c.destination);o.start(s);o.stop(s+d+0.05)}
 /* Ezan: Wikimedia Commons, "Beautiful adhan.ogg" (Adam-synagda, CC0). Kısa sürüm 29,5 sn (bildirim sesi sınırı 30 sn). */
 let EZ;function ezanStop(){if(EZ){EZ.onended=EZ.onerror=null;EZ.pause();EZ=null}if(U.ezp){U.ezp=0;R()}}

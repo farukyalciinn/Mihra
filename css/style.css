@@ -98,3 +98,9 @@ button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;wi
 .qbar{display:flex;gap:8px;align-items:center}.qbar .btn{flex:0 0 auto;min-width:120px}.qbar select{flex:1;min-width:0}
 .ay .hd{align-items:center}.ayp{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--gold);font-size:13px;cursor:pointer}
 .ay.on{box-shadow:0 0 0 3px var(--gold);background:#F3EBD6}
+
+/* Cüz / sayfa / kelime takibi / dualar */
+.pgs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 2px 12px}.pgs button{border:0;border-radius:10px;padding:9px 0;background:#C9D9CD;color:var(--ink);font-weight:700;font-size:14px}.pgs button.on{background:var(--card);color:var(--gold)}
+.shd{text-align:center;background:var(--card);color:var(--gold);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}.shd .sm{color:var(--mint)}.bsm{font-family:inherit;color:var(--cream);margin-top:6px;direction:rtl}
+.ayah .w,.dar .w{transition:color .12s}.w.hw{color:#D21F1F!important}
+.dar{direction:rtl;text-align:right;line-height:2.1;color:#14352c}.dar .an{color:#8A6A2A;font-size:.8em}.dv.on{background:rgba(231,201,139,.25);border-radius:8px}
