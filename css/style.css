@@ -108,3 +108,7 @@ button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;wi
 .curv{margin:12px auto 0;max-width:340px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
 .curv b{color:var(--cream);font-weight:600}.curv span{color:var(--gold);font-size:13px}
 .curv.urg{border-color:var(--gold);background:rgba(212,175,55,.14)}.curv.urg span{font-weight:700}
+
+.wgp{margin:6px auto 10px;max-width:340px;padding:14px 16px;border-radius:22px;background:linear-gradient(180deg,#0B1F1A,#14463A);border:1px solid rgba(231,201,139,.2);color:#F4EFE1}
+.wgp-c{font-size:11px;color:#9FC9B8}.wgp-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.wgp-r b{color:#E7C98B;font-size:18px}.wgp-r span{font-size:26px;font-variant-numeric:tabular-nums}
+.wgp-s{font-size:12px;margin:2px 0 10px}.wgp-t{display:flex;justify-content:space-between}.wgp-t div{display:flex;flex-direction:column;align-items:center}.wgp-t i{font-style:normal;font-size:11px;color:#9FC9B8}.wgp-t b{font-size:14px}.wgp-t .on i,.wgp-t .on b{color:#E7C98B}

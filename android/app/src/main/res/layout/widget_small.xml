@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="10dp">
+    <TextView android:id="@+id/w_next" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="MİHRA" android:textColor="#E7C98B" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" />
+    <Chronometer android:id="@+id/w_cd" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#F4EFE1" android:textSize="26sp" android:fontFamily="sans-serif-medium" />
+    <TextView android:id="@+id/w_cur" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="" android:textColor="#9FC9B8" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

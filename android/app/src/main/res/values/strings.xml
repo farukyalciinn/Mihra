@@ -4,4 +4,6 @@
     <string name="title_activity_main">MİHRA</string>
     <string name="package_name">com.farukyalcin.mihra</string>
     <string name="custom_url_scheme">com.farukyalcin.mihra</string>
+    <string name="widget_small_desc">Sıradaki namaz ve geri sayım</string>
+    <string name="widget_large_desc">Geri sayım, vaktin çıkış saati ve günün beş vakti</string>
 </resources>
