@@ -104,3 +104,7 @@ button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;wi
 .shd{text-align:center;background:var(--card);color:var(--gold);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}.shd .sm{color:var(--mint)}.bsm{font-family:inherit;color:var(--cream);margin-top:6px;direction:rtl}
 .ayah .w,.dar .w{transition:color .12s}.w.hw{color:#D21F1F!important}
 .dar{direction:rtl;text-align:right;line-height:2.1;color:#14352c}.dar .an{color:#8A6A2A;font-size:.8em}.dv.on{background:rgba(231,201,139,.25);border-radius:8px}
+
+.curv{margin:12px auto 0;max-width:340px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
+.curv b{color:var(--cream);font-weight:600}.curv span{color:var(--gold);font-size:13px}
+.curv.urg{border-color:var(--gold);background:rgba(212,175,55,.14)}.curv.urg span{font-weight:700}
