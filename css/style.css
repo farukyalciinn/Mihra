@@ -93,3 +93,8 @@ select{width:100%;background:var(--card2);color:var(--cream);border:1px solid va
 button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;width:100%}
 .dgt{display:flex;flex-direction:column}.dgr{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;border-bottom:1px solid rgba(35,61,50,.15);color:inherit;font:inherit;font-size:14px;padding:9px 2px;text-align:left;cursor:pointer}.dgr span:last-child{white-space:nowrap;opacity:.8}.dgr.on{font-weight:700}
 .dgd{font-size:14px;line-height:1.5;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;margin:6px 0 8px}
+
+/* Sesli Kur’an */
+.qbar{display:flex;gap:8px;align-items:center}.qbar .btn{flex:0 0 auto;min-width:120px}.qbar select{flex:1;min-width:0}
+.ay .hd{align-items:center}.ayp{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--gold);font-size:13px;cursor:pointer}
+.ay.on{box-shadow:0 0 0 3px var(--gold);background:#F3EBD6}

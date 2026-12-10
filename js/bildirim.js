@@ -4,7 +4,7 @@ function dailyContent(k,dt){const d=doy(dt);if(k==='ayet'){const a=AYET[d%AYET.l
 let AC;function tone(f,t0,d,g){const c=AC,o=c.createOscillator(),v=c.createGain(),s=c.currentTime+t0;o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0.0001,s);v.gain.linearRampToValueAtTime(g||0.2,s+0.02);v.gain.exponentialRampToValueAtTime(0.001,s+d);o.connect(v);v.connect(c.destination);o.start(s);o.stop(s+d+0.05)}
 /* Ezan: Wikimedia Commons, "Beautiful adhan.ogg" (Adam-synagda, CC0). Kısa sürüm 29,5 sn (bildirim sesi sınırı 30 sn). */
 let EZ;function ezanStop(){if(EZ){EZ.onended=EZ.onerror=null;EZ.pause();EZ=null}if(U.ezp){U.ezp=0;R()}}
-function ezanPlay(full){ezanStop();try{const a=EZ=new Audio(full?'audio/ezan.mp3':'audio/ezan-kisa.mp3');if(full)U.ezp=1;
+function ezanPlay(full){ezanStop();if(typeof QP!=='undefined'&&QP.on)qStop();try{const a=EZ=new Audio(full?'audio/ezan.mp3':'audio/ezan-kisa.mp3');if(full)U.ezp=1;
 const end=()=>{if(EZ===a)EZ=null;if(full&&U.ezp){U.ezp=0;R()}};a.onended=end;a.onerror=()=>{end();if(!full)playSound('melodi')};
 const p=a.play();if(p&&p.catch)p.catch(()=>{end();if(full)toast('Ezan çalınamadı; internet bağlantını kontrol et.');else playSound('melodi')})}catch(e){if(!full)playSound('melodi')}}
 function playSound(k){if(k==='sessiz')return;if(k==='ezan')return ezanPlay();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(k==='klasik'){tone(880,0,.35);tone(660,.3,.55)}else{[523,659,784,1047].forEach((f,i)=>tone(f,i*.16,.32))}}catch(e){}}

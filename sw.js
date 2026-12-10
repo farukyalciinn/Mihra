@@ -1,9 +1,9 @@
 /* MİHRA service worker: uygulama kabuğunu önbelleğe alır, internet yokken de açılmasını sağlar.
    Dosya listesi değişince VERSION'ı artır. */
-const VERSION = 'mihra-v10';
+const VERSION = 'mihra-v11';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/data.js', 'js/core.js', 'js/vakitler.js', 'js/dinigun.js', 'js/kible.js', 'js/zikir.js', 'js/kuran.js',
+  'js/data.js', 'js/core.js', 'js/vakitler.js', 'js/dinigun.js', 'js/kible.js', 'js/zikir.js', 'js/kuran.js', 'js/tilavet.js',
   'js/ogren.js', 'js/bildirim.js', 'js/duvar.js', 'js/ayarlar.js', 'js/app.js', 'js/pwa.js', 'js/native.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];
