@@ -1,6 +1,6 @@
 /* MİHRA service worker: uygulama kabuğunu önbelleğe alır, internet yokken de açılmasını sağlar.
    Dosya listesi değişince VERSION'ı artır. */
-const VERSION = 'mihra-v6';
+const VERSION = 'mihra-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/data.js', 'js/core.js', 'js/vakitler.js', 'js/kible.js', 'js/zikir.js', 'js/kuran.js',
@@ -8,7 +8,7 @@ const SHELL = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];
 // Çevrimdışı da işe yarayan API yanıtları (vakitler, sureler)
-const API = ['api.aladhan.com', 'api.alquran.cloud'];
+const API = ['api.aladhan.com', 'api.alquran.cloud', 'ezanvakti.emushaf.net'];
 const API_CACHE = 'mihra-api'; // sürümden bağımsız, güncellemede silinmez
 
 self.addEventListener('install', e => {
