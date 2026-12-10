@@ -8,7 +8,7 @@ const prayerData=[['Sabah','2 sünnet · 2 farz'],['Öğle','4 ilk sünnet · 4 
 const starts=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 const DEMO={Fajr:'05:12',Sunrise:'06:41',Dhuhr:'12:30',Asr:'15:28',Maghrib:'18:05',Isha:'19:28'};
 const NAMES={ayet:'Günün Ayeti',esma:'Esmaül Hüsna',dua:'Günün Duası'};
-const init={setup:false,country:'Türkiye',city:'İstanbul',notifications:true,daily:{ayet:true,esma:true,dua:false},counts:{},favZ:[],favD:[],custom:[],page:1,bookmarks:[],savedLessons:[],completed:[],lastSurah:0,goal:33,zikir:'Sübhanallah',esma:0,meal:true,wp:{hours:2,color:'#FFFFFF'},lat:null,lon:null,cc:'',auto:false,np:{on:true,list:{Sabah:true,Öğle:true,İkindi:true,Akşam:true,Yatsı:true},sound:'melodi',vib:'uzun',before:0},dn:{ayet:true,hadis:true,esma:true,dua:false,time:'09:00'}};
+const init={setup:false,country:'Türkiye',city:'İstanbul',notifications:true,daily:{ayet:true,esma:true,dua:false},counts:{},favZ:[],favD:[],custom:[],page:1,bookmarks:[],savedLessons:[],completed:[],lastSurah:0,goal:33,zikir:'Sübhanallah',esma:0,meal:true,wp:{hours:2,color:'#FFFFFF'},lat:null,lon:null,cc:'',auto:false,np:{on:true,list:{Sabah:true,Öğle:true,İkindi:true,Akşam:true,Yatsı:true},sound:'ezan',vib:'uzun',before:0},dn:{ayet:true,hadis:true,esma:true,dua:false,time:'09:00'}};
 let S=Object.assign({},init);try{S=Object.assign(S,JSON.parse(localStorage.getItem('mihra-v1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('mihra-v1',JSON.stringify(S))}catch(e){}};
 const blank=()=>({name:'',cat:'Kişisel',ar:'',pron:'',meaning:''});

@@ -36,9 +36,10 @@ case 'wsave':{const cv=$('#wall');if(!cv)return;cv.toBlob(async b=>{const f=new 
 case 'np_on':S.np.on=!S.np.on;save();return go();
 case 'np_pr':S.np.list[v]=!S.np.list[v];save();return go();
 case 'np_snd':S.np.sound=v;save();playSound(v);return go();
+case 'ezanfull':if(U.ezp)ezanStop();else ezanPlay(1);return go();
 case 'np_vib':S.np.vib=v;save();buzz(v);return go();
 case 'dn_tog':S.dn[v]=!S.dn[v];save();return go();
-case 'ntest':fire('MİHRA · Test','Bildirim ayarların çalışıyor.');return;
+case 'ntest':fire('MİHRA · Test','Bildirim ayarların çalışıyor.',1);return;
 case 'dtest':{const k=DN.map(x=>x[0]).find(x=>S.dn[x])||'ayet',c=dailyContent(k);fire(c[0],c[1]);return}
 case 'autoloc':locate();return;
 case 'manual':U.manual=!U.manual;return go();

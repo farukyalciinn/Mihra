@@ -1,6 +1,6 @@
 /* MİHRA service worker: uygulama kabuğunu önbelleğe alır, internet yokken de açılmasını sağlar.
    Dosya listesi değişince VERSION'ı artır. */
-const VERSION = 'mihra-v7';
+const VERSION = 'mihra-v8';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/data.js', 'js/core.js', 'js/vakitler.js', 'js/kible.js', 'js/zikir.js', 'js/kuran.js',
@@ -34,6 +34,9 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Ses dosyaları: tarayıcı doğrudan alsın (Safari parça parça ister, önbellekten tam dosya veremeyiz)
+  if (url.origin === location.origin && url.pathname.includes('/audio/')) return;
 
   // Kendi dosyalarımız: önce önbellek, arka planda güncelle
   if (url.origin === location.origin) {

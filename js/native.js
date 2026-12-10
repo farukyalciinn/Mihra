@@ -3,14 +3,18 @@ const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNative
 const LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
 const PLAN_DAYS=7; // her açılışta önümüzdeki 7 gün yeniden kurulur
 if(LN){LN.createChannel({id:'vakit',name:'Namaz vakitleri',description:'Vakit girdiğinde veya yaklaştığında',importance:5,visibility:1,vibration:true}).catch(()=>{});
+LN.createChannel({id:'vakit_ezan',name:'Namaz vakitleri (ezanlı)',description:'Vakit girdiğinde ezan okunur',importance:5,visibility:1,vibration:true,sound:'ezan.mp3'}).catch(()=>{});
+LN.createChannel({id:'vakit_sessiz',name:'Namaz vakitleri (sessiz)',description:'Sessiz vakit bildirimi',importance:2,visibility:1}).catch(()=>{});
 LN.createChannel({id:'gunluk',name:'Günlük içerik',description:'Günün ayeti, hadisi, esması ve duası',importance:3,visibility:1}).catch(()=>{})}
+// Ses seçimine göre kanal: ezan yalnızca vakit girdiğinde (hatırlatmada normal bildirim sesi)
+const vch=()=>S.np.sound==='sessiz'?'vakit_sessiz':S.np.sound==='ezan'&&!S.np.before?'vakit_ezan':'vakit';
 let planT;function planNotes(){if(!LN)return;clearTimeout(planT);planT=setTimeout(doPlan,600)}
 async function doPlan(){try{const p=await LN.checkPermissions();if(p.display!=='granted')return;
 const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
 if(!S.setup)return;const now=new Date(),list=[];
 for(let i=0;i<PLAN_DAYS;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),x=dayTimes(d);
 if(x&&S.np.on)PR5.forEach(([a,b],j)=>{if(!S.np.list[a])return;const m=/(\d+):(\d+)/.exec(x.t[b]||'');if(!m)return;const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+m[1],+m[2]-S.np.before);if(at<=now)return;const hm=m[1].padStart(2,'0')+':'+m[2];
-list.push({id:i*10+j+1,title:'MİHRA · '+a,body:S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,schedule:{at,allowWhileIdle:true},channelId:'vakit'})});
+list.push({id:i*10+j+1,title:'MİHRA · '+a,body:S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,schedule:{at,allowWhileIdle:true},channelId:vch()})});
 const t=S.dn.time.split(':'),at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+t[0],+t[1]);
 if(at>now)DN.forEach(([k],j)=>{if(!S.dn[k])return;const c=dailyContent(k,d);list.push({id:1000+i*10+j,title:c[0],body:c[1],largeBody:c[1],schedule:{at,allowWhileIdle:true},channelId:'gunluk'})})}
 if(list.length)await LN.schedule({notifications:list})}catch(e){}}
@@ -21,7 +25,7 @@ const ex=LN.checkExactNotificationSetting?await LN.checkExactNotificationSetting
 if(ex.exact_alarm!=='granted'&&confirm('Bildirimlerin tam vaktinde gelmesi için “Alarmlar ve hatırlatıcılar” iznini açman gerekiyor. Ayarlara gidilsin mi?'))await LN.changeExactNotificationSetting();
 planNotes();toast('Bildirimler açık. Vakitler uygulama kapalıyken de bildirilecek.')}catch(e){toast('Bildirim izni alınamadı.')}}
 // Bildirim ayarı değişince ya da uygulama öne gelince planı yenile
-if(LN){document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&['np_on','np_pr','dn_tog','finish'].includes(t.dataset.a))planNotes()});
+if(LN){document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&['np_on','np_pr','np_snd','dn_tog','finish'].includes(t.dataset.a))planNotes()});
 document.addEventListener('input',e=>{if(e.target.id==='before'||e.target.id==='dtime')planNotes()});
 document.addEventListener('change',e=>{if(e.target.id==='before'||e.target.id==='dtime')planNotes()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)planNotes()})}
