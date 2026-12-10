@@ -19,7 +19,7 @@ function fire(title,body,vakit){toast(title+' — '+body);playSound(S.np.sound==
 const FIRED={};
 function tick2(){const d=new Date(),sec=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),day=d.toDateString();
 if(T.day&&T.day!==dkey(d)&&T.status!=='loading'&&!pickDay())loadTimes();
-if(S.setup&&S.np.on&&T.t&&!T.demo)PR5.forEach(([a,b])=>{if(!S.np.list[a])return;const m=/(\d+):(\d+)/.exec(T.t[b]||'');if(!m)return;const tg=(+m[1])*3600+(+m[2])*60-S.np.before*60,k=day+a+S.np.before,hm=m[1].padStart(2,'0')+':'+m[2];if(sec>=tg&&sec<tg+60&&!FIRED[k]){FIRED[k]=1;fire('MİHRA · '+a,S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,1)}});
+if(S.setup&&S.np.on&&T.t)PR5.forEach(([a,b])=>{if(!S.np.list[a])return;const m=/(\d+):(\d+)/.exec(T.t[b]||'');if(!m)return;const tg=(+m[1])*3600+(+m[2])*60-S.np.before*60,k=day+a+S.np.before,hm=m[1].padStart(2,'0')+':'+m[2];if(sec>=tg&&sec<tg+60&&!FIRED[k]){FIRED[k]=1;fire('MİHRA · '+a,S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,1)}});
 const p=S.dn.time.split(':'),tg=(+p[0])*3600+(+p[1])*60;if(S.setup&&sec>=tg&&sec<tg+60)['ayet','hadis','esma','dua'].forEach(k=>{const key=day+k;if(S.dn[k]&&!FIRED[key]){FIRED[key]=1;const c=dailyContent(k);fire(c[0],c[1])}})
 if(S.setup&&S.dn.gun&&sec>=tg&&sec<tg+60)dgOn(d).forEach(e=>{const key=day+e.name;if(!FIRED[key]){FIRED[key]=1;const c=dgNote(e);fire(c[0],c[1])}})}
 const chk=(l,on,a,v)=>`<button class="opt" data-a="${a}" data-v="${esc(v==null?'':v)}"><span class="ck${on?' on':''}">${on?'✓':''}</span><span>${esc(l)}</span></button>`;

@@ -62,6 +62,10 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumun kullanılır. Konumun yalnızca vakit ve şehir bilgisi almak için kullanılır, saklanmaz ve paylaşılmaz.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDevelopmentRegion</key>

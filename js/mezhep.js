@@ -3,8 +3,8 @@
    MİHRA için yazılmıştır; Diyanet'in "Şâfiî İlmihali" ile karşılaştırılıp bir din görevlisine kontrol ettirilmelidir. */
 const MZN={h:'Hanefî',s:'Şâfiî'};
 const mz=()=>S.mz==='s'?'s':'h';
-const MZNOTE=()=>mz()==='s'?'Şâfiî mezhebine göre hazırlanmış öğretici içeriktir (deneme; din görevlisi kontrolü sürüyor). Ayrıntıda müftülüğe veya bir din görevlisine danış.':'Hanefî mezhebine göre, Diyanet İlmihali esas alınarak hazırlanmış öğretici içeriktir.';
-const mzHTML=()=>`<div class="opts">${[['h','Hanefî'],['s','Şâfiî']].map(([k,l])=>P(l,mz()===k,'mz',k)).join('')}</div><p class="sm mint">${mz()==='s'?'Namaz rehberi, rekâtlar ve abdest, gusül, namaz dersleri Şâfiî mezhebine göre gösterilir. Şâfiî içerik denemedir; bir din görevlisinin kontrolü sürüyor.':'Türkiye’de en yaygın mezheptir; bilmiyorsan Hanefî kalabilir. Namaz rehberi, rekâtlar ve dersler buna göre gösterilir.'} Kur’an, dualar, zikirler ve vakitler iki mezhepte aynıdır.</p>`;
+const MZNOTE=()=>mz()==='s'?'Şâfiî mezhebine göre hazırlanmış öğretici içeriktir. Ayrıntıda müftülüğe veya bir din görevlisine danış.':'Hanefî mezhebine göre, Diyanet İlmihali esas alınarak hazırlanmış öğretici içeriktir.';
+const mzHTML=()=>`<div class="opts">${[['h','Hanefî'],['s','Şâfiî']].map(([k,l])=>P(l,mz()===k,'mz',k)).join('')}</div><p class="sm mint">${mz()==='s'?'Namaz rehberi, rekâtlar ve abdest, gusül, namaz dersleri Şâfiî mezhebine göre gösterilir.':'Türkiye’de en yaygın mezheptir; bilmiyorsan Hanefî kalabilir. Namaz rehberi, rekâtlar ve dersler buna göre gösterilir.'} Kur’an, dualar, zikirler ve vakitler iki mezhepte aynıdır.</p>`;
 
 // Şâfiî'ye özgü okunanlar
 const XS={

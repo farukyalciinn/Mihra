@@ -19,6 +19,9 @@ app_group = project.main_group.find_subpath('App', false) or abort('App grubu yo
   app.add_file_references([app_group.new_reference(f)])
 end
 app_group.new_reference('App.entitlements') unless app_group.files.any? { |x| x.path == 'App.entitlements' }
+unless app_group.files.any? { |x| x.path == 'PrivacyInfo.xcprivacy' }
+  app.add_resources([app_group.new_reference('PrivacyInfo.xcprivacy')])
+end
 app.build_configurations.each do |c|
   c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
   c.build_settings['MARKETING_VERSION'] = VERSION
@@ -35,6 +38,7 @@ unless ext
   ext.add_file_references(sources.map { |f| group.new_reference(f) })
   group.new_reference('Info.plist')
   group.new_reference('MihraWidget.entitlements')
+  ext.add_resources([group.new_reference('PrivacyInfo.xcprivacy')])
   ext.add_system_frameworks(%w[WidgetKit SwiftUI])
 
   app.add_dependency(ext)
