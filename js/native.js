@@ -16,7 +16,8 @@ for(let i=0;i<PLAN_DAYS;i++){const d=new Date(now.getFullYear(),now.getMonth(),n
 if(x&&S.np.on)PR5.forEach(([a,b],j)=>{if(!S.np.list[a])return;const m=/(\d+):(\d+)/.exec(x.t[b]||'');if(!m)return;const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+m[1],+m[2]-S.np.before);if(at<=now)return;const hm=m[1].padStart(2,'0')+':'+m[2];
 list.push({id:i*10+j+1,title:'MİHRA · '+a,body:S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,schedule:{at,allowWhileIdle:true},channelId:vch()})});
 const t=S.dn.time.split(':'),at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+t[0],+t[1]);
-if(at>now)DN.forEach(([k],j)=>{if(!S.dn[k])return;const c=dailyContent(k,d);list.push({id:1000+i*10+j,title:c[0],body:c[1],largeBody:c[1],schedule:{at,allowWhileIdle:true},channelId:'gunluk'})})}
+if(at>now)DN.forEach(([k],j)=>{if(!S.dn[k])return;const c=dailyContent(k,d);list.push({id:1000+i*10+j,title:c[0],body:c[1],largeBody:c[1],schedule:{at,allowWhileIdle:true},channelId:'gunluk'})});
+if(at>now&&S.dn.gun)dgOn(d).forEach((e,j)=>{const c=dgNote(e);list.push({id:2000+i*10+j,title:c[0],body:c[1],schedule:{at,allowWhileIdle:true},channelId:'gunluk'})})}
 if(list.length)await LN.schedule({notifications:list})}catch(e){}}
 // Bildirim izni + Android 12+ "Alarmlar ve hatırlatıcılar" izni (tam vaktinde gelmesi için)
 async function nativePerm(){try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
