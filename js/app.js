@@ -3,7 +3,7 @@ const views={'Vakitler':vVak,'Kıble':vKib,'Zikir':vZik,'Kur’an':vKur,'Öğren
 function R(){const y=scrollY;let h;
 if(U.stage===0)h=`<div class="welcome"><div class="logo">☾</div><div class="brandbig">MİHRA</div><b style="font-size:18px">Huzura açılan bir kapı.</b><p class="mint" style="margin-top:10px">Namaz vakitleri, kıble, zikir, Kur’an ve dinî bilgiler bir arada.</p><div style="height:24px"></div>${B('Başlayalım →','stage',1)}<span class="mint sm">Ücretsiz · Üyelik gerektirmez</span></div>`;
 else if(U.stage===1)h=Pn(`<div class="gold">İLK KURULUM · 1/2</div><h3 style="font-size:24px">Konumun</h3>`+(U.loc==='loading'?`<p>Konumun alınıyor… Tarayıcı izin isterse <b>İzin ver</b>'e dokun.</p>`:`<p class="mint sm">Namaz vakitleri ve kıble otomatik ayarlansın diye konum izni gerekir. İzin vermezsen şehrini aşağıdan arayarak seçebilirsin.</p>`+(U.loc==='fail'?`<p class="sm" style="color:var(--gold)">${locErr()}</p>`:'')+B('📍 Konumumu otomatik bul','autoloc')+pickHTML()),1);
-else if(U.stage===2)h=Pn(`<div class="gold">İLK KURULUM · 2/2</div><h3 style="font-size:24px">Bildirim tercihleri</h3>${togHTML()}${B('Bildirim iznini dene','notif',0,1)}<p class="mint sm">Tercihler kaydedilir. ${NATIVE?'Bildirimler MİHRA kapalıyken de gelir.':'Bildirimler MİHRA açıkken gelir.'}</p>${B('MİHRA\'yı Aç →','finish')}`,1);
+else if(U.stage===2)h=Pn(`<div class="gold">İLK KURULUM · 2/2</div><h3 style="font-size:24px">Mezhebin</h3>${mzHTML()}<h3 style="font-size:24px">Bildirim tercihleri</h3>${togHTML()}${B('Bildirim iznini dene','notif',0,1)}<p class="mint sm">Tercihler kaydedilir. ${NATIVE?'Bildirimler MİHRA kapalıyken de gelir.':'Bildirimler MİHRA açıkken gelir.'}</p>${B('MİHRA\'yı Aç →','finish')}`,1);
 else h=`<div class="header"><div><div class="brand">MİHRA</div><span class="mint sm">⌖ ${esc(S.city)}${S.country?', '+esc(S.country):''}${T.demo?' · Örnek vakitler':''}</span></div><div class="row" style="flex-wrap:nowrap;gap:8px"><button class="icon" data-a="wallopen" style="font-size:13px;height:48px;border-radius:24px;padding:0 14px">🖼 Duvar Kağıdı</button><button class="icon" data-a="settings" aria-label="Ayarlar" style="font-size:20px;width:52px;height:52px;border-radius:50%">${U.settings?'✕':'⚙'}</button></div></div>`+views[U.tab]();
 const el0=$('#el'),est=el0?el0.scrollTop:0;$('#app').innerHTML=h;const el1=$('#el');if(el1)el1.scrollTop=est;const sh=$('#sheet'),on=U.settings&&U.stage===3;if(on){const sst=sh.scrollTop;sh.innerHTML='<div class="shin"><div class="hd"><span class="brand" style="font-size:24px">Ayarlar</span><button class="icon" data-a="settings" aria-label="Kapat" style="font-size:20px;width:48px;height:48px;border-radius:50%">✕</button></div>'+vSet()+'</div>';sh.scrollTop=sst;if(U.stab==='Duvar Kağıdı'){WS=slot();drawWall($('#wall'),U.wst)}}sh.classList.toggle('open',on);const rd=$('#reader'),ron=U.reader>0&&U.stage===3;if(ron){const rs=rd.scrollTop,same=rd.dataset.n===String(U.reader);rd.innerHTML=readerHTML();rd.scrollTop=same?rs:0;rd.dataset.n=U.reader}rd.classList.toggle('open',ron);const t=$('#tabs');t.style.display=U.stage===3?'block':'none';
 t.firstElementChild.innerHTML=[['Vakitler','🕒'],['Kıble','🧭'],['Zikir','📿'],['Kur’an','📖'],['Öğren','🎓']].map(([n,i])=>`<button class="${U.tab===n?'on':''}" data-a="tab" data-v="${n}"><i>${i}</i>${n}</button>`).join('');scrollTo(0,y)}
@@ -16,6 +16,7 @@ case 'finish':S.setup=true;save();U.stage=3;ensurePages();loadTimes();if(!iosPer
 case 'settings':U.settings=!U.settings;return go(1);
 case 'tab':U.tab=v;U.settings=false;if(v==='Kıble'&&iosPerm&&!K.on&&K.st!=='denied')compass();if(v==='Kur’an')return go(1);
 case 'stab':U.stab=v;return go();
+case 'mz':S.mz=v;save();U.gstep=0;U.gpart=0;toast(MZN[v]+' mezhebine göre gösterilecek.');return go();
 case 'abt':U.abt=U.abt===v?'':v;return go();
 case 'share':{const u=location.href.split('#')[0];if(navigator.share){navigator.share({title:'MİHRA',text:'Namaz vakitleri, kıble, zikir, Kur’an ve dinî bilgiler',url:u}).catch(()=>{})}else copyText(u).then(ok=>toast(ok?'Bağlantı kopyalandı.':'Paylaşım bu cihazda desteklenmiyor.'));return}
 case 'wipe':if(confirm('Ayarların, zikir sayaçların, kayıtların ve konum bilgin bu cihazdan silinsin mi? Bu işlem geri alınamaz.')){try{Object.keys(localStorage).filter(k=>k.indexOf('mihra')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}return;
@@ -53,7 +54,7 @@ case 'gpart':U.gpart=+v;U.gstep=0;U.gopen=false;return go();
 case 'gmode':U.gmode=v;U.gstep=0;U.gopen=false;return go();
 case 'goku':U.gopen=!U.gopen;return go();
 case 'gprev':U.gstep=Math.max(0,U.gstep-1);U.gopen=false;return go();
-case 'gnext':{const n=nextP();const pt=n&&RK[n.name][U.gpart];if(!pt)return;const N=genSteps(pt[2],pt[1],U.gmode).length;if(U.gstep>=N-1){U.guide=false;U.gstep=0;toast('Bu namazın adımlarını tamamladın. Allah kabul etsin.');return go()}U.gstep++;U.gopen=false;return go()}
+case 'gnext':{const n=nextP();const pt=n&&rk(n.name)[U.gpart];if(!pt)return;const N=genSteps(pt[2],pt[1],U.gmode).length;if(U.gstep>=N-1){U.guide=false;U.gstep=0;toast('Bu namazın adımlarını tamamladın. Allah kabul etsin.');return go()}U.gstep++;U.gopen=false;return go()}
 case 'vrow':U.vopen=U.vopen===v?'':v;return go();
 case 'dgall':U.dg=!U.dg;U.dgo=null;return go();
 case 'dgo':U.dgo=U.dgo===v?null:v;return go();
@@ -91,6 +92,7 @@ case 'dopen':U.dopen=U.dopen===+v?-1:+v;return go();
 case 'dplay':return duaPlay(+v);
 case 'rclose':qStop();U.reader=0;return go();
 case 'qtog':return qToggle();
+case 'qauto':S.qauto=!S.qauto;save();if(QP.on)qWake(S.qauto&&QP.o.follow);return go();
 case 'qplay':{const p=v.split(':');return qStart(+p[0],+p[1],{follow:true})}
 case 'retry':delete Q.pg[+v];return openPage(+v);
 case 'meal':S.meal=!S.meal;save();return go();
@@ -100,7 +102,7 @@ case 'pg':{const n=S.page+ +v;if(n>=1&&n<=604){S.page=n;save();go()}return}
 case 'gopg':S.page=+v;save();return go();
 case 'lc':U.lcat=v;U.lesson='';return go();
 case 'lopen':U.lesson=U.lesson===v?'':v;U.step=0;return go();
-case 'lstep':{const l=D.lessons.find(x=>x.name===U.lesson);U.step=Math.max(0,Math.min(l.steps.length-1,U.step+ +v));return go()}
+case 'lstep':{const l=LS().find(x=>x.name===U.lesson);U.step=Math.max(0,Math.min(l.steps.length-1,U.step+ +v));return go()}
 case 'lsave':tog('savedLessons',v);return go();
 case 'ldone':tog('completed',v);return go();
 }});
