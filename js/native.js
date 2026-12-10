@@ -1,7 +1,8 @@
 /* ---- Android (Capacitor): bildirimleri telefona önceden zamanlar; uygulama kapalıyken de gelir ---- */
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
-const PLAN_DAYS=7; // her açılışta önümüzdeki 7 gün yeniden kurulur
+const IOSN=NATIVE&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios';
+const PLAN_DAYS=IOSN?5:7; // her açılışta yeniden kurulur; iOS en fazla 64 bekleyen bildirim tutar
 if(LN){LN.createChannel({id:'vakit',name:'Namaz vakitleri',description:'Vakit girdiğinde veya yaklaştığında',importance:5,visibility:1,vibration:true}).catch(()=>{});
 LN.createChannel({id:'vakit_ezan',name:'Namaz vakitleri (ezanlı)',description:'Vakit girdiğinde ezan okunur',importance:5,visibility:1,vibration:true,sound:'ezan.mp3'}).catch(()=>{});
 LN.createChannel({id:'vakit_sessiz',name:'Namaz vakitleri (sessiz)',description:'Sessiz vakit bildirimi',importance:2,visibility:1}).catch(()=>{});
@@ -34,7 +35,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)planNotes(
 /* ---- Android: duvar kağıdını sözle birlikte kendiliğinden değiştir ----
    Her söz için seçilen zemin ve renkle bir resim hazırlanıp telefona kaydedilir;
    değişimi uygulama kapalıyken de telefon yapar (WallpaperScheduler.java). */
-const WP=NATIVE?Capacitor.Plugins.MihraWallpaper:null;
+const WP=NATIVE&&!IOSN?Capacitor.Plugins.MihraWallpaper:null;
 if(NATIVE&&S.wp.style&&S.wp.style!=='foto')U.wst=S.wp.style;
 const wallAutoHTML=()=>`<div class="sl">Otomatik duvar kağıdı</div>`+chk('Duvar kağıdımı otomatik değiştir',S.wp.auto,'wauto')+(S.wp.auto?`<div class="sl">Nereye</div>`+[['both','Kilit ve ana ekran'],['lock','Sadece kilit ekranı'],['home','Sadece ana ekran']].map(([k,l])=>rad(l,(S.wp.target||'both')===k,'wtarget',k)).join(''):'')+`<p class="sm mint">Seçtiğin zemin ve renkle hazırlanan duvar kağıdı, söz değiştikçe telefon tarafından yenilenir; MİHRA kapalıyken de çalışır.</p>`;
 let wallT;function wallSync(){if(!WP)return;clearTimeout(wallT);wallT=setTimeout(wallApply,1200)}

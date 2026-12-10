@@ -25,7 +25,7 @@ case 'wpick':{const f=$('#wimg');if(f)f.click();return}
 case 'wcol':S.wp.color=v;save();return go();
 case 'wauto':S.wp.auto=!S.wp.auto;save();wallSync();return go();
 case 'wtarget':S.wp.target=v;save();wallSync();return go();
-case 'whours':S.wp.hours=+v;save();WS=-1;return go();
+case 'whours':S.wp.hours=+v;save();WS=-1;widgetSync();return go();
 case 'wallopen':U.settings=true;U.stab='Widget';U.ww=0;return go();
 case 'wstart':U.ww=1;return go();
 case 'wpin':WG.pin({size:v}).then(r=>{if(!r.ok)toast('Telefonun bunu desteklemiyor. Ana ekrana uzun bas → Widget’lar → MİHRA.');else widgetSync()}).catch(()=>toast('Widget eklenemedi.'));return;
