@@ -2,7 +2,7 @@
    Ses ve kelime zamanlamaları Quran.com'dan (api.quran.com) anlık alınır; uygulamaya gömülmez.
    Her ayet ayrı ses dosyasıdır: okuma, hoca değişse de tam istenen ayetten başlar
    (saatlerce süren tek sure dosyasında saniyeye atlamak iPhone'da şaşabiliyordu). */
-const QRS=[[7,'Mişari Raşid el-Afasi'],[6,'Mahmud Halil el-Husari'],[9,'Muhammed Sıddık el-Minşavi'],[2,'Abdulbasit Abdussamed']];
+const QRS=[[7,'Mişari Raşid el-Afasi'],[6,'Mahmud Halil el-Husari'],[9,'Muhammed Sıddık el-Minşavi']];
 const qr=()=>QRS.find(r=>r[0]===+S.qr)||QRS[0];
 const QT={};
 const QP={on:false,pz:false,a:null,c:0,v:0,w:0,mode:'',tm:null,cur:null,o:{},tok:0,raf:0,dua:-1};

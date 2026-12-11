@@ -67,7 +67,13 @@ async function geo(la,lo){la=(+la).toFixed(2);lo=(+lo).toFixed(2);const clean=x=
 try{const j=await (await fetchT(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=tr`)).json();const cc=j.countryCode||'';if(!cc)throw 0;const c=cc==='TR'?(j.principalSubdivision||j.city):(j.city||j.locality||j.principalSubdivision);return {country:j.countryName||'',cc,city:clean(c)||'Konumum',ilce:cc==='TR'?clean(j.city||j.locality):''}}catch(e){}
 try{const j=await (await fetchT(`https://nominatim.openstreetmap.org/reverse?lat=${la}&lon=${lo}&format=jsonv2&accept-language=tr&zoom=10`)).json(),a=j.address||{},cc=(a.country_code||'').toUpperCase();if(!cc)throw 0;const c=cc==='TR'?(a.province||a.state||a.city):(a.city||a.town||a.village||a.state);return {country:a.country||'',cc,city:clean(c)||'Konumum',ilce:cc==='TR'?clean(a.town||a.county||a.city_district||''):''}}catch(e){}
 return {country:'',cc:'',city:'Konumum',ilce:'',fail:true}}
-async function locate(){U.loc='loading';R();try{const c=await getPos();const g=await geo(c.latitude,c.longitude);Object.assign(S,{lat:c.latitude,lon:c.longitude,auto:true,country:g.country,city:g.city,cc:g.cc,ilce:g.ilce});save();U.loc='ok';U.manual=false;if(U.stage===1)U.stage=2;toast('Konum bulundu: '+S.city+(S.country?', '+S.country:''));loadTimes();R()}catch(e){U.loc='fail';U.locErr=String(e);R()}}
+// Konum arama ekranı: "Konumunuz aranıyor…" → "Konum bulundu" (k: 'ara' | 'ok' | boş = kapat)
+function locOv(k,t){const e=$('#locov');if(!e)return;if(!k){e.className='';e.innerHTML='';return}e.className='on';
+e.innerHTML=k==='ara'?`<div class="lob"><div class="spin"></div><b>Konumunuz aranıyor…</b><span class="sm mint">${NATIVE?'Konum izni sorulursa “Uygulamayı Kullanırken İzin Ver”e dokun.':'Tarayıcı izin isterse “İzin ver”e dokun.'}</span></div>`:`<div class="lob"><div class="okc">✓</div><b>Konum bulundu</b><span>${esc(t||'')}</span></div>`}
+async function locate(){U.loc='loading';locOv('ara');R();try{const c=await getPos();const g=await geo(c.latitude,c.longitude);Object.assign(S,{lat:c.latitude,lon:c.longitude,auto:true,country:g.country,city:g.city,cc:g.cc,ilce:g.ilce});save();U.loc='ok';U.manual=false;loadTimes();
+locOv('ok',(g.ilce&&g.ilce!==g.city?g.ilce+', ':'')+S.city+(S.country?', '+S.country:''));await new Promise(r=>setTimeout(r,1600));locOv();
+// Kurulumda konumdan sonra bildirim izni sorulur
+if(U.stage===1){U.stage=2;R();if(NATIVE&&LN&&U.nperm!=='granted')nativePerm()}else R()}catch(e){locOv();U.loc='fail';U.locErr=String(e);R()}}
 // Yolculuk: uygulama açılınca, öne gelince ve açıkken 10 dakikada bir konuma bakılır.
 // ~3 km'den fazla yer değiştirdiysen il/ilçe, Diyanet takvimi, bildirimler ve widget yenilenir.
 let locBusy=false,locAt=0;
