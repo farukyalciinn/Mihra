@@ -1,4 +1,4 @@
-/* ---- Android (Capacitor): bildirimleri telefona önceden zamanlar; uygulama kapalıyken de gelir ---- */
+/* ---- Uygulama (Capacitor, iOS ve Android): bildirimleri telefona önceden zamanlar; uygulama kapalıyken de gelir ---- */
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
 const IOSN=NATIVE&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios';
@@ -30,6 +30,8 @@ U.nperm=p.display;if(p.display!=='granted'){R();toast('Bildirim izni kapalı. '+
 // "Alarmlar ve hatırlatıcılar" yalnız Android'de var; iOS'ta bu çağrı hata verir
 if(!IOSN&&LN.checkExactNotificationSetting){try{const ex=await LN.checkExactNotificationSetting();if(ex.exact_alarm!=='granted'&&confirm('Bildirimlerin tam vaktinde gelmesi için “Alarmlar ve hatırlatıcılar” iznini açman gerekiyor. Ayarlara gidilsin mi?'))await LN.changeExactNotificationSetting()}catch(e){}}
 planNotes();R();toast('Bildirimler açık. Vakitler uygulama kapalıyken de bildirilecek.')}catch(e){toast('Bildirim izni istenemedi. '+setPath('Bildirimler')+' bölümünden açabilirsin.')}}
+// Tüm verilerimi sil: telefona kurulmuş bildirimleri ve widget'taki vakitleri de temizle
+async function wipeNative(){try{if(LN){const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(x=>({id:x.id}))})}}catch(e){}try{if(typeof WG!=='undefined'&&WG)await WG.setData({data:'{}'})}catch(e){}try{if(typeof WP!=='undefined'&&WP)await WP.stop()}catch(e){}}
 /* ---- İzin durumu: kurulum ve Ayarlar ekranlarında gösterilir ---- */
 const setPath=k=>(IOSN?'iPhone Ayarlar › MİHRA › ':'Telefon Ayarlar › Uygulamalar › MİHRA › ')+k;
 async function permCheck(){if(!NATIVE)return;try{const n=LN?(await LN.checkPermissions()).display:'',g=GEO?(await GEO.checkPermissions()).location:'';if(n!==U.nperm||g!==U.gperm){U.nperm=n;U.gperm=g;if(U.stage>0)R()}}catch(e){}}

@@ -1,7 +1,6 @@
 /* ---- Widget ----
-   Android uygulaması: yerel ana ekran widget'ları (WidgetSmall / WidgetLarge, java). Vakitler buradan gönderilir.
-   iPhone: Scriptable betiği (ana ekran ve kilit ekranı). Betik vakitleri kendisi Diyanet'ten / Aladhan'dan yeniler.
-   App Store sürümünde bunun yerini WidgetKit alacak (Mac ve Xcode gerekir). */
+   Uygulamada vakitler yerel widget'a gönderilir: iPhone'da WidgetKit (ios/App/MihraWidget), Android'de WidgetSmall/WidgetLarge.
+   Tarayıcıda (Safari) widget için Scriptable betiği üretilir; uygulama içinde bu yol kullanılmaz. */
 const WG=NATIVE&&Capacitor.Plugins.MihraWidget?Capacitor.Plugins.MihraWidget:null;
 const hm5=s=>{const m=/(\d+):(\d+)/.exec(s||'');return m?m[1].padStart(2,'0')+':'+m[2]:''};
 // Bugünden itibaren elde olan günler: {"YYYY-MM-DD":[imsak,güneş,öğle,ikindi,akşam,yatsı]}

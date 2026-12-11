@@ -20,8 +20,8 @@ case 'tab':U.tab=v;U.settings=false;if(v==='Kıble'){if(K.st!=='denied')compass(
 case 'stab':U.stab=v;return go();
 case 'mz':S.mz=v;save();U.gstep=0;U.gpart=0;toast(MZN[v]+' mezhebine göre gösterilecek.');return go();
 case 'abt':U.abt=U.abt===v?'':v;return go();
-case 'share':{const u=location.href.split('#')[0];if(navigator.share){navigator.share({title:'MİHRA',text:'Namaz vakitleri, kıble, zikir, Kur’an ve dinî bilgiler',url:u}).catch(()=>{})}else copyText(u).then(ok=>toast(ok?'Bağlantı kopyalandı.':'Paylaşım bu cihazda desteklenmiyor.'));return}
-case 'wipe':if(confirm('Ayarların, zikir sayaçların, kayıtların ve konum bilgin bu cihazdan silinsin mi? Bu işlem geri alınamaz.')){try{Object.keys(localStorage).filter(k=>k.indexOf('mihra')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}return;
+case 'share':{const u=IOSN?'https://apps.apple.com/app/id6845841035':'https://farukyalciinn.github.io/Mihra/';if(navigator.share){navigator.share({title:'MİHRA',text:'Namaz vakitleri, kıble, zikir, Kur’an ve dinî bilgiler',url:u}).catch(()=>{})}else copyText(u).then(ok=>toast(ok?'Bağlantı kopyalandı.':'Paylaşım bu cihazda desteklenmiyor.'));return}
+case 'wipe':if(confirm('Ayarların, zikir sayaçların, kayıtların ve konum bilgin bu cihazdan silinsin mi? Bu işlem geri alınamaz.')){try{Object.keys(localStorage).filter(k=>k.indexOf('mihra')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}wipeNative().finally(()=>location.reload())}return;
 case 'wst':U.wst=v;return go();
 case 'wpick':{const f=$('#wimg');if(f)f.click();return}
 case 'wcol':S.wp.color=v;save();return go();
