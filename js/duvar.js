@@ -9,10 +9,11 @@ const mx=W*.09,fs=W*.058;g.textAlign='left';g.textBaseline='alphabetic';g.shadow
 const ln=wrapTxt(g,'“'+s[0]+'”',W*.82);let y=H*.44;ln.forEach(l=>{g.fillText(l,mx,y);y+=fs*1.45});
 g.globalAlpha=.75;g.font=`${fs*.5}px system-ui,sans-serif`;g.fillText(lbl(s),mx,y+fs*.35);g.globalAlpha=1;g.shadowBlur=0}
 let WS=-1;
-let PAGES={};try{PAGES=JSON.parse(localStorage.getItem('mihra-pages')||'{}')}catch(e){}
+// Widget sözlerindeki ayetlerin Mushaf sayfaları (AlQuran Cloud’dan bir kez alındı; her açılışta internetten sorulmaz)
+const PAGES={"94:5":596,"13:28":252,"2:286":49,"2:152":23,"65:3":558,"39:53":464,"21:87":329,"3:173":72,"20:25":313,"2:201":31,"20:114":320,"2:153":23,"2:155":24,"2:216":34,"2:186":28,"39:10":459,"29:2":396,"12:18":237,"65:2":558,"11:6":222,"14:7":256,"53:39":527,"55:60":533,"3:134":67,"93:3":596,"93:5":596,"40:60":474};
+try{localStorage.removeItem('mihra-pages')}catch(e){} // eski önbellek
 const refOf=s=>{const m=/(\d+):(\d+)/.exec(s||'');return m?m[1]+':'+m[2]:''};
 const lbl=s=>s[1]+(PAGES[refOf(s[1])]?' · Sayfa '+PAGES[refOf(s[1])]:'');
-async function ensurePages(){const refs=[...new Set(SOZ.map(s=>refOf(s[1])).filter(Boolean))].filter(r=>!PAGES[r]);if(!refs.length)return;await Promise.all(refs.map(async r=>{try{const j=await (await fetch('https://api.alquran.cloud/v1/ayah/'+r)).json();if(j.data&&j.data.page)PAGES[r]=j.data.page}catch(e){}}));try{localStorage.setItem('mihra-pages',JSON.stringify(PAGES))}catch(e){}const a=document.activeElement;if(U.stage===3&&(!a||a===document.body||a.tagName==='BUTTON'))R()}
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(e){try{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}}}
 const wallCanvas=`<canvas id="wall" style="width:min(62vw,240px);height:auto;border-radius:22px;display:block;margin:6px auto;border:1px solid #355C4D"></canvas>`;

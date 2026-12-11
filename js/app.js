@@ -14,7 +14,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
 const Z=()=>S.zikir==='Esmaül Hüsna'?'E:'+ESMA[S.esma||0][1]:S.zikir,cnt=()=>S.counts[Z()]||0;
 switch(a){
 case 'stage':U.stage=+v;if(U.stage===1){locate();return}return go(1);
-case 'finish':S.setup=true;save();U.stage=3;ensurePages();loadTimes();return go(1);
+case 'finish':S.setup=true;save();U.stage=3;loadTimes();return go(1);
 case 'settings':U.settings=!U.settings;return go(1);
 case 'tab':U.tab=v;U.settings=false;if(v==='Kıble'){if(K.st!=='denied')compass()}else compassStop();if(v==='Kur’an')return go(1);
 case 'stab':U.stab=v;return go();
@@ -94,4 +94,4 @@ case 'ldone':tog('completed',v);return go();
 document.addEventListener('change',e=>{if(e.target.id==='wimg'&&e.target.files&&e.target.files[0]){const im=new Image();im.onload=()=>{U.wimg=im;U.wst='foto';R()};im.src=URL.createObjectURL(e.target.files[0])}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='wcol'){S.wp.color=t.value;save();drawWall($('#wall'),U.wst);return}if(t.id==='before'){S.np.before=+t.value;save()}else if(t.id==='dtime'){S.dn.time=t.value;save()}else if(t.id==='cs'){U.pc=null;U.cityRes=[];U.cityMsg='';$('#cl').innerHTML=countryList(t.value);const c=$('#cts');if(c){c.disabled=true;c.value='';$('#ctl').innerHTML=''}}else if(t.id==='cts'){citySearch(t.value)}else if(t.id==='lq'){U.lq=t.value;U.lesson='';$('#ll').innerHTML=lessonList()}});
 setInterval(()=>{try{tick2();if(U.settings&&U.stab==='Widget'&&WS!==slot()){WS=slot();drawWall($('#wall'),U.wst);const p=document.querySelector('#sheet .c.sm b');if(p)p.textContent=nextSoz()}}catch(e){}const n=nextP(),c=$('#cd');if(n&&c){c.textContent=n.left;$('#cdn').textContent=n.time+' · Namaza kalan süre';const u=$('#cur');if(u)u.outerHTML=curHTML()}},1000);
-R();permCheck();if(U.stage===3){ensurePages();loadTimes();silentLoc()}
+R();permCheck();if(U.stage===3){loadTimes();silentLoc()}

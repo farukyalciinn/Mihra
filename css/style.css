@@ -36,7 +36,7 @@ a{color:#1A7458}.dark a{color:var(--gold)}
 .compass{width:230px;height:230px;border:2px solid var(--gold);border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;position:relative;margin:10px auto}
 .compass span{position:absolute;color:var(--gold)}.compass span.s{bottom:8px;color:var(--mint)}
 #arrow{transition:transform .15s}
-.juz{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.juz button{height:42px;border-radius:9px;background:var(--card2);color:var(--cream);font-weight:700}.juz button.on{background:var(--gold);color:var(--bg)}
+
 .sure{border-bottom:.5px solid #C4D1C7;padding:8px 0}.sure>button{background:none;color:inherit;text-align:left;width:100%;padding:0}
 .ayah{direction:rtl;text-align:right;color:var(--card);line-height:2}
 .plist button{display:block;width:100%;text-align:left;background:var(--card2);color:var(--cream);padding:11px;border-radius:9px;margin-top:5px;font-size:15px}
@@ -123,3 +123,4 @@ button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;wi
 .lob{background:var(--card);color:var(--cream);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:320px;width:100%}.lob b{font-size:20px;color:var(--gold)}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid rgba(231,201,139,.25);border-top-color:var(--gold);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .okc{width:58px;height:58px;border-radius:50%;background:#7BE0A4;color:#0B1F1A;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:360px){.qbar>*,.qbar .pill,.qbar select{font-size:14px;padding:0 6px}}
