@@ -8,7 +8,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Kur'an ve ezan sesi: sessiz modda ve ekran kilitliyken de çalsın
+        // Kur'an ve ezan sesi telefon sessiz moddayken de duyulsun. Arka planda çalma yok:
+        // ekran kilitlenince veya uygulamadan çıkınca okuma durur (UIBackgroundModes eklenmedi).
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         return true
     }
