@@ -1,10 +1,10 @@
 /* ---- Bildirim altyapısı ---- */
 const doy=(t=new Date())=>Math.floor((t-new Date(t.getFullYear(),0,0))/864e5);
 function dailyContent(k,dt){const d=doy(dt);if(k==='ayet'){const a=AYET[d%AYET.length];return ['Günün Ayeti',a[1]+' ('+a[2]+')']}if(k==='hadis'){const h=HADIS[d%HADIS.length];return ['Günün Hadisi',h[0]+' ('+h[1]+')']}if(k==='esma'){const e=ESMA[d%ESMA.length];return ['Esmaül Hüsna',e[1]+' — '+e[2]]}const L=DUA.filter(x=>x.c!=='Dua Sureleri'&&!x.x),u=L[d%L.length];return ['Günün Duası',u.n+': '+u.m]}
-/* Sesler (hepsi 12 sn; bildirimde de aynı dosyalar çalar):
-   Ezan: Wikimedia Commons, "The Adhan - Muslim Call to Prayer" (Aaqib Azeez, CC0). Bildirimde yalnız açılıştaki tekbirler.
+/* Sesler (bildirimde de aynı dosyalar çalar):
+   Ezan: Wikimedia Commons, "Beautiful adhan.ogg" (Adam-synagda, CC0). Bildirimde ilk 15 sn; melodi ve klasik 12 sn.
    Melodi ve klasik: MİHRA için üretilmiş zil sesleri. */
-const SF={ezan:'audio/ezan_tekbir.wav',melodi:'audio/bildirim_melodi.wav',klasik:'audio/bildirim_klasik.wav'};
+const SF={ezan:'audio/ezan_kisa.wav',melodi:'audio/bildirim_melodi.wav',klasik:'audio/bildirim_klasik.wav'};
 // Aynı anda tek ses: yeni ses başlarken öncekisi (ezan, melodi, tam ezan) durur
 let EZ;function ezanStop(){if(EZ){EZ.onended=EZ.onerror=null;EZ.pause();EZ=null}if(U.ezp){U.ezp=0;R()}}
 function sndPlay(src,full){ezanStop();if(typeof QP!=='undefined'&&QP.on)qStop();try{const a=EZ=new Audio(src);if(full)U.ezp=1;

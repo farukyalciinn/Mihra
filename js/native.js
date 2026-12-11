@@ -4,14 +4,15 @@ const LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
 const IOSN=NATIVE&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios';
 const GEO=NATIVE?Capacitor.Plugins.Geolocation:null; // yerel konum: izin bir kez verilir, her açılışta sorulmaz
 const PLAN_DAYS=IOSN?5:7; // her açılışta yeniden kurulur; iOS en fazla 64 bekleyen bildirim tutar
-// Bildirim sesleri 12 sn (res/raw ve iOS paketinde aynı adla). Android kanal sesi sonradan değişmediği için yeni kanallar.
-const NSF={ezan:'ezan_tekbir.wav',melodi:'bildirim_melodi.wav',klasik:'bildirim_klasik.wav',sessiz:'bildirim_sessiz.wav'};
-if(LN&&!IOSN){['vakit','vakit_ezan','vakit_sessiz','gunluk'].forEach(id=>LN.deleteChannel({id}).catch(()=>{}));
-[['ezan','Namaz vakitleri (ezan)','Vakit girdiğinde ezanın tekbirleri okunur'],['melodi','Bildirimler (melodi)','Melodi sesiyle bildirim'],['klasik','Bildirimler (klasik)','Klasik zil sesiyle bildirim']].forEach(([k,n,d])=>LN.createChannel({id:'m12_'+k,name:n,description:d,importance:5,visibility:1,vibration:true,sound:NSF[k]}).catch(()=>{}));
+// Bildirim sesleri (ezan 15 sn, diğerleri 12 sn) (res/raw ve iOS paketinde aynı adla). Android kanal sesi sonradan değişmediği için yeni kanallar.
+const NSF={ezan:'ezan_kisa.wav',melodi:'bildirim_melodi.wav',klasik:'bildirim_klasik.wav',sessiz:'bildirim_sessiz.wav'};
+if(LN&&!IOSN){['vakit','vakit_ezan','vakit_sessiz','gunluk','m12_ezan'].forEach(id=>LN.deleteChannel({id}).catch(()=>{}));
+[['ezan','Namaz vakitleri (ezan)','Vakit girdiğinde ezanın ilk 15 saniyesi okunur'],['melodi','Bildirimler (melodi)','Melodi sesiyle bildirim'],['klasik','Bildirimler (klasik)','Klasik zil sesiyle bildirim']].forEach(([k,n,d])=>LN.createChannel({id:chid(k),name:n,description:d,importance:5,visibility:1,vibration:true,sound:NSF[k]}).catch(()=>{}));
 LN.createChannel({id:'m12_sessiz',name:'Bildirimler (sessiz)',description:'Sessiz bildirim',importance:2,visibility:1}).catch(()=>{})}
 // Ses seçimi: ezan yalnız vakit girdiğinde; hatırlatma ve günlük içerikte melodi
 const nsk=vakit=>S.np.sound==='ezan'?(vakit&&!S.np.before?'ezan':'melodi'):(NSF[S.np.sound]?S.np.sound:'melodi');
-const nso=vakit=>{const k=nsk(vakit);return {channelId:'m12_'+k,sound:NSF[k]}};
+const chid=k=>k==='ezan'?'m15_ezan':'m12_'+k;
+const nso=vakit=>{const k=nsk(vakit);return {channelId:chid(k),sound:NSF[k]}};
 let planT;function planNotes(){if(!LN)return;clearTimeout(planT);planT=setTimeout(doPlan,600)}
 async function doPlan(){try{const p=await LN.checkPermissions();if(p.display!=='granted')return;
 const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
