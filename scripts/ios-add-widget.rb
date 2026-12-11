@@ -22,6 +22,11 @@ app_group.new_reference('App.entitlements') unless app_group.files.any? { |x| x.
 unless app_group.files.any? { |x| x.path == 'PrivacyInfo.xcprivacy' }
   app.add_resources([app_group.new_reference('PrivacyInfo.xcprivacy')])
 end
+# Bildirim sesleri (12 sn wav): iOS bildirim sesini uygulama paketinden çalar
+%w[ezan_tekbir.wav bildirim_melodi.wav bildirim_klasik.wav bildirim_sessiz.wav].each do |f|
+  next if app_group.files.any? { |x| x.path == f }
+  app.add_resources([app_group.new_reference(f)])
+end
 app.build_configurations.each do |c|
   c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
   c.build_settings['MARKETING_VERSION'] = VERSION

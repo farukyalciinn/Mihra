@@ -57,7 +57,7 @@ case 'vrow':U.vopen=U.vopen===v?'':v;return go();
 case 'dgall':U.dg=!U.dg;U.dgo=null;return go();
 case 'dgo':U.dgo=U.dgo===v?null:v;return go();
 case 'imsak':U.imsak=!U.imsak;U.imm=0;return go();
-case 'imm':U.imm=+v;return go();
+case 'imm':U.imm=Math.max(0,Math.min(11,+v));imsakLoad();return go();
 case 'rfa':U.ayi=((U.ayi<0?Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%AYET.length:U.ayi)+1)%AYET.length;return go();
 case 'rfe':U.esi=((U.esi<0?Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%ESMA.length:U.esi)+1)%ESMA.length;return go();
 case 'compass':K.on=false;K.st='idle';compass().then(()=>{if(U.tab==='Kıble')R()});return;

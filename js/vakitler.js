@@ -23,9 +23,11 @@ function pickDay(){const n=new Date(),x=dayTimes(n);if(!x)return false;const tm=
 const HM=['Muharrem','Safer','Rebiülevvel','Rebiülâhir','Cemâziyelevvel','Cemâziyelâhir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
 const hicri=h=>h?h[0]+' '+HM[h[1]-1]+' '+h[2]:'';
 const IMC=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
-function imsakHTML(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+U.imm,1),y=b.getFullYear(),mo=b.getMonth()+1,c=monthData(y,mo),nb=new Date(n.getFullYear(),n.getMonth()+1,1),hasNext=!!monthData(nb.getFullYear(),nb.getMonth()+1);
-const nav=`<div class="hd"><button class="rf" data-a="imm" data-v="0" aria-label="Bu ay"${U.imm?'':' disabled'}>‹</button><b>${b.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</b><button class="rf" data-a="imm" data-v="1" aria-label="Gelecek ay"${!U.imm&&hasNext?'':' disabled'}>›</button></div>`;
-if(!c||!c.days)return nav+`<p class="sm">Bu ayın vakitleri henüz kaydedilmedi; internete bağlanınca gelir.</p>`;
+// İmsakiye: bu ay ve sonraki 11 ay. Kayıtlı olmayan ay açılınca vakitleri çekilir.
+async function imsakLoad(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+U.imm,1),y=b.getFullYear(),mo=b.getMonth()+1;if(monthData(y,mo))return;U.imload=1;R();try{await fetchMonth(y,mo)}catch(e){}U.imload=0;R()}
+function imsakHTML(){const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+U.imm,1),y=b.getFullYear(),mo=b.getMonth()+1,c=monthData(y,mo);
+const nav=`<div class="hd"><button class="rf" data-a="imm" data-v="${U.imm-1}" aria-label="Önceki ay"${U.imm>0?'':' disabled'}>‹</button><b>${b.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</b><button class="rf" data-a="imm" data-v="${U.imm+1}" aria-label="Sonraki ay"${U.imm<11?'':' disabled'}>›</button></div><div class="opts" style="justify-content:center">${Array.from({length:12},(_,i)=>{const d=new Date(n.getFullYear(),n.getMonth()+i,1);return P(d.toLocaleDateString('tr-TR',{month:'short'})+(d.getMonth()===0&&i?' '+d.getFullYear():''),U.imm===i,'imm',i)}).join('')}</div>`;
+if(!c||!c.days)return nav+`<p class="sm">${U.imload?'Vakitler yükleniyor…':'Bu ayın vakitleri alınamadı; internete bağlanıp tekrar dene.'}</p>`;
 const today=dkey(n),hs=[...new Set(Object.values(c.h||{}).map(h=>HM[h[1]-1]+' '+h[2]))];
 const rows=Object.keys(c.days).sort((p,q)=>p.slice(0,2)-q.slice(0,2)).map(k=>{const t=c.days[k],h=c.h&&c.h[k],d=new Date(y,mo-1,+k.slice(0,2));
 return `<tr class="${k===today?'on':''}${h&&h[1]===9?' rm':''}"><td><b>${d.getDate()}</b> ${d.toLocaleDateString('tr-TR',{weekday:'short'})}${h?`<small>${h[0]} ${HM[h[1]-1].slice(0,3)}</small>`:''}</td>${IMC.map(([,x])=>`<td>${esc((t[x]||'--:--').slice(0,5))}</td>`).join('')}</tr>`}).join('');

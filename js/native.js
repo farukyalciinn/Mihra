@@ -4,22 +4,24 @@ const LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
 const IOSN=NATIVE&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios';
 const GEO=NATIVE?Capacitor.Plugins.Geolocation:null; // yerel konum: izin bir kez verilir, her açılışta sorulmaz
 const PLAN_DAYS=IOSN?5:7; // her açılışta yeniden kurulur; iOS en fazla 64 bekleyen bildirim tutar
-if(LN){LN.createChannel({id:'vakit',name:'Namaz vakitleri',description:'Vakit girdiğinde veya yaklaştığında',importance:5,visibility:1,vibration:true}).catch(()=>{});
-LN.createChannel({id:'vakit_ezan',name:'Namaz vakitleri (ezanlı)',description:'Vakit girdiğinde ezan okunur',importance:5,visibility:1,vibration:true,sound:'ezan.mp3'}).catch(()=>{});
-LN.createChannel({id:'vakit_sessiz',name:'Namaz vakitleri (sessiz)',description:'Sessiz vakit bildirimi',importance:2,visibility:1}).catch(()=>{});
-LN.createChannel({id:'gunluk',name:'Günlük içerik',description:'Günün ayeti, hadisi, esması ve duası',importance:3,visibility:1}).catch(()=>{})}
-// Ses seçimine göre kanal: ezan yalnızca vakit girdiğinde (hatırlatmada normal bildirim sesi)
-const vch=()=>S.np.sound==='sessiz'?'vakit_sessiz':S.np.sound==='ezan'&&!S.np.before?'vakit_ezan':'vakit';
+// Bildirim sesleri 12 sn (res/raw ve iOS paketinde aynı adla). Android kanal sesi sonradan değişmediği için yeni kanallar.
+const NSF={ezan:'ezan_tekbir.wav',melodi:'bildirim_melodi.wav',klasik:'bildirim_klasik.wav',sessiz:'bildirim_sessiz.wav'};
+if(LN&&!IOSN){['vakit','vakit_ezan','vakit_sessiz','gunluk'].forEach(id=>LN.deleteChannel({id}).catch(()=>{}));
+[['ezan','Namaz vakitleri (ezan)','Vakit girdiğinde ezanın tekbirleri okunur'],['melodi','Bildirimler (melodi)','Melodi sesiyle bildirim'],['klasik','Bildirimler (klasik)','Klasik zil sesiyle bildirim']].forEach(([k,n,d])=>LN.createChannel({id:'m12_'+k,name:n,description:d,importance:5,visibility:1,vibration:true,sound:NSF[k]}).catch(()=>{}));
+LN.createChannel({id:'m12_sessiz',name:'Bildirimler (sessiz)',description:'Sessiz bildirim',importance:2,visibility:1}).catch(()=>{})}
+// Ses seçimi: ezan yalnız vakit girdiğinde; hatırlatma ve günlük içerikte melodi
+const nsk=vakit=>S.np.sound==='ezan'?(vakit&&!S.np.before?'ezan':'melodi'):(NSF[S.np.sound]?S.np.sound:'melodi');
+const nso=vakit=>{const k=nsk(vakit);return {channelId:'m12_'+k,sound:NSF[k]}};
 let planT;function planNotes(){if(!LN)return;clearTimeout(planT);planT=setTimeout(doPlan,600)}
 async function doPlan(){try{const p=await LN.checkPermissions();if(p.display!=='granted')return;
 const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
 if(!S.setup)return;const now=new Date(),list=[];
 for(let i=0;i<PLAN_DAYS;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),x=dayTimes(d);
 if(x&&S.np.on)PR5.forEach(([a,b],j)=>{if(!S.np.list[a])return;const m=/(\d+):(\d+)/.exec(x.t[b]||'');if(!m)return;const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+m[1],+m[2]-S.np.before);if(at<=now)return;const hm=m[1].padStart(2,'0')+':'+m[2];
-list.push({id:i*10+j+1,title:'MİHRA · '+a,body:S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,schedule:{at,allowWhileIdle:true},channelId:vch()})});
+list.push({id:i*10+j+1,title:'MİHRA · '+a,body:S.np.before?`${a} namazına ${S.np.before} dakika kaldı (${hm})`:`${a} vakti girdi (${hm})`,schedule:{at,allowWhileIdle:true},...nso(true)})});
 const t=S.dn.time.split(':'),at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+t[0],+t[1]);
-if(at>now)DN.forEach(([k],j)=>{if(!S.dn[k])return;const c=dailyContent(k,d);list.push({id:1000+i*10+j,title:c[0],body:c[1],largeBody:c[1],schedule:{at,allowWhileIdle:true},channelId:'gunluk'})});
-if(at>now&&S.dn.gun)dgOn(d).forEach((e,j)=>{const c=dgNote(e);list.push({id:2000+i*10+j,title:c[0],body:c[1],schedule:{at,allowWhileIdle:true},channelId:'gunluk'})})}
+if(at>now)DN.forEach(([k],j)=>{if(!S.dn[k])return;const c=dailyContent(k,d);list.push({id:1000+i*10+j,title:c[0],body:c[1],largeBody:c[1],schedule:{at,allowWhileIdle:true},...nso(false)})});
+if(at>now&&S.dn.gun)dgOn(d).forEach((e,j)=>{const c=dgNote(e);list.push({id:2000+i*10+j,title:c[0],body:c[1],schedule:{at,allowWhileIdle:true},...nso(false)})})}
 if(list.length)await LN.schedule({notifications:list})}catch(e){}}
 // Bildirim izni + Android 12+ "Alarmlar ve hatırlatıcılar" izni (tam vaktinde gelmesi için)
 async function nativePerm(){try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
