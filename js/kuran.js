@@ -3,6 +3,8 @@
 const JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const jzPage=j=>j===1?1:20*(j-1)+2,jzEnd=j=>j===30?604:jzPage(j+1)-1,pageJz=p=>p<22?1:Math.min(30,Math.floor((p-2)/20)+1);
 Q.pg=Q.pg||{};
+// Ayetin cüzü (cüz başlarına göre)
+const ayJz=(s,v)=>{let j=1;JZ.forEach(([a,b],i)=>{if(s>a||(s===a&&v>=b))j=i+1});return j};
 // Arapça metni kelimelere böler; durak işaretleri önceki kelimeye eklenir (kelime takibi için)
 const QMK=/^[ۖ-ۭ]+$/;
 function qWords(s){const w=[];let pre='';s.replace(/^﻿/,'').split(/\s+/).forEach(x=>{if(!x)return;if(QMK.test(x)){if(w.length)w[w.length-1]+=' '+x;else pre+=x+' '}else{w.push(pre+x);pre=''}});return w}
@@ -23,7 +25,7 @@ if(Q.loading&&!ay)h+='<p class="c mint">Sayfa yükleniyor…</p>';
 if(d&&d.error)h+=`<div class="inner"><p>Sayfa yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.</p>${B('Tekrar dene','retry',p)}</div>`;
 if(ay){h+=qBarHTML();ay.forEach(a=>{const vk=a.s+':'+a.v,cur=pl&&QP.c===a.s&&QP.v===a.v;
 if(a.v===1)h+=`<div class="shd"><b>${a.s}. ${esc(TRN[a.s-1])} Suresi</b><span class="sm">${AYC[a.s-1]} ayet</span>${a.s!==1&&a.s!==9?`<div class="bsm" style="font-size:${U.fs+4}px">${BSM}</div>`:''}</div>`;
-h+=`<div class="ay${cur?' on':''}" data-vk="${vk}" data-n="${a.w.length}"><div class="hd"><span class="bd">${a.v}</span><button class="ayp" data-a="qplay" data-v="${vk}" aria-label="Bu ayetten dinle">▶</button></div><div class="ayah" style="font-size:${U.fs+6}px">${a.w.map((x,i)=>`<span class="w${cur&&qWi(a.w.length)===i+1?' hw':''}" data-w="${i+1}">${esc(x)}</span>`).join(' ')}</div>${S.meal?`<p class="meal">${esc(a.tr)}</p>`:''}</div>`});
+h+=`<div class="ay${cur?' on':''}" data-vk="${vk}" data-n="${a.w.length}"><div class="hd"><span class="bd">${a.v}</span><button class="ayp" data-a="qplay" data-v="${vk}" aria-label="Bu ayetten dinle">▶</button></div><div class="ayah" style="font-size:${U.fs+6}px">${a.w.map((x,i)=>`<span class="w${cur&&qWi(a.w.length)===i+1?' hw':''}" data-w="${i+1}">${esc(x)}</span>`).join(' ')}</div>${S.meal?`<p class="meal">${esc(a.tr)}</p>`:''}<p class="ayref">(${esc(TRN[a.s-1])} ${a.v} · ${ayJz(a.s,a.v)}. Cüz)</p></div>`});
 h+=`<p class="sm mint c">Arapça: Tanzil Uthmani · Meal: Elmalılı Hamdi Yazır · Ses ve kelime zamanlaması: Quran.com (${esc(qr()[1])}).</p>`}
 return h+`<div class="gbtns">${p>1?B('← Sayfa '+(p-1),'page',p-1,1):'<span></span>'}${p<604?B('Sayfa '+(p+1)+' →','page',p+1):'<span></span>'}</div></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='pgo'){const p=+e.target.value;if(p>=1&&p<=604)openPage(p);else toast('Sayfa 1 ile 604 arasında olmalı.')}});

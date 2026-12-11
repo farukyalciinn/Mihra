@@ -52,7 +52,12 @@ if(!pickDay()){T.t=null;T.tm=null;T.day=null;T.status='error'}
 if(U.stage===3&&(U.tab==='Vakitler'||U.tab==='Kıble'))R();
 planNotes();widgetSync();pruneTimes();const nx=new Date(n.getFullYear(),n.getMonth()+1,1);if(n.getDate()>=20||monthData(nx.getFullYear(),nx.getMonth()+1)){try{await fetchMonth(nx.getFullYear(),nx.getMonth()+1);if(T.status!=='error')pickDay();planNotes();widgetSync()}catch(e){}}loadDG()}
 function nextP(){if(!T.t)return null;const n=new Date(),s=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();const l=PR5.map(([a,b])=>{const m=/(\d+):(\d+)/.exec(T.t[b]||'');return m?{name:a,time:m[1].padStart(2,'0')+':'+m[2],sec:(+m[1])*3600+(+m[2])*60}:null}).filter(Boolean);let x=l.find(i=>i.sec>s),d;if(x)d=x.sec-s;else{const f=T.tm&&/(\d+):(\d+)/.exec(T.tm.Fajr||'');x=f?{name:l[0].name,time:f[1].padStart(2,'0')+':'+f[2],sec:(+f[1])*3600+(+f[2])*60}:l[0];d=86400-s+x.sec}return {name:x.name,time:x.time,left:pad(Math.floor(d/3600))+':'+pad(Math.floor(d%3600/60))+':'+pad(d%60)}}
-const getPos=()=>new Promise((res,rej)=>{if(!navigator.geolocation||!window.isSecureContext)return rej('unsupported');navigator.geolocation.getCurrentPosition(p=>res(p.coords),e=>rej(e.code===1?'denied':'error'),{timeout:15000,maximumAge:60000})});
+// Uygulamada yerel konum eklentisi (izin iOS/Android ayarında kalıcıdır); tarayıcıda navigator.geolocation
+async function getPos(ask=true){if(GEO){let p=await GEO.checkPermissions().catch(()=>({location:'prompt'}));
+if(p.location!=='granted'){if(!ask||p.location==='denied'){U.gperm=p.location;throw 'denied'}p=await GEO.requestPermissions({permissions:['location']}).catch(()=>({location:'denied'}));U.gperm=p.location;if(p.location!=='granted')throw 'denied'}
+U.gperm='granted';try{return (await GEO.getCurrentPosition({enableHighAccuracy:false,timeout:15000,maximumAge:60000})).coords}catch(e){throw 'error'}}
+return getPosWeb()}
+const getPosWeb=()=>new Promise((res,rej)=>{if(!navigator.geolocation||!window.isSecureContext)return rej('unsupported');navigator.geolocation.getCurrentPosition(p=>res(p.coords),e=>rej(e.code===1?'denied':'error'),{timeout:15000,maximumAge:60000})});
 // Ters konum: önce BigDataCloud, olmazsa OpenStreetMap (Nominatim). İkisi de olmazsa {fail:true}.
 const fetchT=(u,ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))};
 async function geo(la,lo){la=(+la).toFixed(2);lo=(+lo).toFixed(2);const clean=x=>String(x||'').replace(/ (İli|Province|İlçesi|District)$/,'');
@@ -65,7 +70,7 @@ async function locate(){U.loc='loading';R();try{const c=await getPos();const g=a
 let locBusy=false,locAt=0;
 async function silentLoc(force){if(locBusy||!S.auto)return;if(!force&&Date.now()-locAt<120000)return;locBusy=true;locAt=Date.now();try{
 if(!(typeof NATIVE!=='undefined'&&NATIVE)&&navigator.permissions){const p=await navigator.permissions.query({name:'geolocation'});if(p.state!=='granted')return}
-const c=await getPos(),km=S.lat==null?999:Math.hypot((c.latitude-S.lat)*111,(c.longitude-S.lon)*111*Math.cos(c.latitude*Math.PI/180));if(km<3)return;
+const c=await getPos(false),km=S.lat==null?999:Math.hypot((c.latitude-S.lat)*111,(c.longitude-S.lon)*111*Math.cos(c.latitude*Math.PI/180));if(km<3)return;
 const g=await geo(c.latitude,c.longitude);if(g.fail){locAt=Date.now()-60000;return}const changed=g.city!==S.city||(g.ilce||'')!==(S.ilce||'')||g.cc!==S.cc;
 Object.assign(S,{lat:c.latitude,lon:c.longitude,country:g.country,city:g.city,cc:g.cc,ilce:g.ilce});save();
 if(changed){T.t=null;T.status='loading';if(U.stage===3)R();toast('Konum güncellendi: '+(g.ilce&&g.ilce!==g.city?g.ilce+', ':'')+g.city+'. Vakitler yenileniyor…')}
@@ -77,7 +82,7 @@ const countryList=q=>{q=ascii(q.toLowerCase()).trim();if(!q)return'';return REG.
 const cityList=()=>U.cityRes.length?U.cityRes.map((r,i)=>`<button data-a="pcity" data-v="${i}">${esc(r.name)}${r.admin1?' · '+esc(r.admin1):''}</button>`).join(''):(U.cityMsg?`<p class="sm">${esc(U.cityMsg)}</p>`:'');
 let cT;function citySearch(q){clearTimeout(cT);q=q.trim();if(q.length<2||!U.pc){U.cityRes=[];U.cityMsg='';$('#ctl').innerHTML='';return}cT=setTimeout(async()=>{try{const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=tr&format=json&countryCode=${U.pc.cc}`)).json();U.cityRes=j.results||[];U.cityMsg=U.cityRes.length?'':'Şehir bulunamadı.'}catch(e){U.cityRes=[];U.cityMsg='Arama yapılamadı. İnternet bağlantını kontrol et.'}const e=$('#ctl');if(e)e.innerHTML=cityList()},350)}
 const pickHTML=()=>`<b>Ülke</b><input id="cs" placeholder="Ülke ara..." value="${esc(U.pc?U.pc.name:'')}" autocomplete="off"><div id="cl" class="plist"></div><b>Şehir</b><input id="cts" placeholder="${U.pc?'Şehir ara (en az 2 harf)...':'Önce ülke seç'}" ${U.pc?'':'disabled'} autocomplete="off"><div id="ctl" class="plist">${cityList()}</div>`;
-const locErr=()=>U.locErr==='denied'?'Konum izni verilmedi. Tarayıcı ayarından izin verebilir ya da şehrini elle arayabilirsin.':'Konum alınamadı (HTTPS ve açık konum servisi gerekir). Şehrini elle arayabilirsin.';
+const locErr=()=>U.locErr==='denied'?(NATIVE?'Konum izni kapalı. '+setPath('Konum')+(IOSN?' › “Uygulamayı Kullanırken”':'')+' ile açabilir ya da şehrini elle arayabilirsin.':'Konum izni verilmedi. Tarayıcı ayarından izin verebilir ya da şehrini elle arayabilirsin.'):'Konum alınamadı (HTTPS ve açık konum servisi gerekir). Şehrini elle arayabilirsin.';
 // İçinde bulunulan vakit ve çıkış saati (Sabah güneş doğunca, Yatsı imsakta çıkar; güneşten öğleye kadar vakit yok)
 function curP(){if(!T.t)return null;const n=new Date(),s=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),tm=x=>{const m=/(\d+):(\d+)/.exec(x||'');return m?{t:m[1].padStart(2,'0')+':'+m[2],sec:(+m[1])*3600+(+m[2])*60}:null};
 const F=tm(T.t.Fajr),G=tm(T.t.Sunrise),O=tm(T.t.Dhuhr),I=tm(T.t.Asr),A=tm(T.t.Maghrib),Y=tm(T.t.Isha),F2=tm(T.tm&&T.tm.Fajr)||F;if(!F||!G||!O||!I||!A||!Y)return null;

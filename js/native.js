@@ -2,6 +2,7 @@
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
 const IOSN=NATIVE&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios';
+const GEO=NATIVE?Capacitor.Plugins.Geolocation:null; // yerel konum: izin bir kez verilir, her açılışta sorulmaz
 const PLAN_DAYS=IOSN?5:7; // her açılışta yeniden kurulur; iOS en fazla 64 bekleyen bildirim tutar
 if(LN){LN.createChannel({id:'vakit',name:'Namaz vakitleri',description:'Vakit girdiğinde veya yaklaştığında',importance:5,visibility:1,vibration:true}).catch(()=>{});
 LN.createChannel({id:'vakit_ezan',name:'Namaz vakitleri (ezanlı)',description:'Vakit girdiğinde ezan okunur',importance:5,visibility:1,vibration:true,sound:'ezan.mp3'}).catch(()=>{});
@@ -22,10 +23,18 @@ if(at>now&&S.dn.gun)dgOn(d).forEach((e,j)=>{const c=dgNote(e);list.push({id:2000
 if(list.length)await LN.schedule({notifications:list})}catch(e){}}
 // Bildirim izni + Android 12+ "Alarmlar ve hatırlatıcılar" izni (tam vaktinde gelmesi için)
 async function nativePerm(){try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
-if(p.display!=='granted'){toast('Bildirim izni verilmedi. Telefon Ayarlar › Uygulamalar › MİHRA › Bildirimler’den açabilirsin.');return}
-const ex=LN.checkExactNotificationSetting?await LN.checkExactNotificationSetting():{exact_alarm:'granted'};
-if(ex.exact_alarm!=='granted'&&confirm('Bildirimlerin tam vaktinde gelmesi için “Alarmlar ve hatırlatıcılar” iznini açman gerekiyor. Ayarlara gidilsin mi?'))await LN.changeExactNotificationSetting();
-planNotes();toast('Bildirimler açık. Vakitler uygulama kapalıyken de bildirilecek.')}catch(e){toast('Bildirim izni alınamadı.')}}
+U.nperm=p.display;if(p.display!=='granted'){R();toast('Bildirim izni kapalı. '+setPath('Bildirimler')+' bölümünden açabilirsin.');return}
+// "Alarmlar ve hatırlatıcılar" yalnız Android'de var; iOS'ta bu çağrı hata verir
+if(!IOSN&&LN.checkExactNotificationSetting){try{const ex=await LN.checkExactNotificationSetting();if(ex.exact_alarm!=='granted'&&confirm('Bildirimlerin tam vaktinde gelmesi için “Alarmlar ve hatırlatıcılar” iznini açman gerekiyor. Ayarlara gidilsin mi?'))await LN.changeExactNotificationSetting()}catch(e){}}
+planNotes();R();toast('Bildirimler açık. Vakitler uygulama kapalıyken de bildirilecek.')}catch(e){toast('Bildirim izni istenemedi. '+setPath('Bildirimler')+' bölümünden açabilirsin.')}}
+/* ---- İzin durumu: kurulum ve Ayarlar ekranlarında gösterilir ---- */
+const setPath=k=>(IOSN?'iPhone Ayarlar › MİHRA › ':'Telefon Ayarlar › Uygulamalar › MİHRA › ')+k;
+async function permCheck(){if(!NATIVE)return;try{const n=LN?(await LN.checkPermissions()).display:'',g=GEO?(await GEO.checkPermissions()).location:'';if(n!==U.nperm||g!==U.gperm){U.nperm=n;U.gperm=g;if(U.stage>0)R()}}catch(e){}}
+const openAppSet=()=>{if(IOSN)location.href='app-settings:';else toast(setPath('İzinler')+' bölümünden açabilirsin.')};
+function permLine(k){if(!NATIVE)return '';const st=k==='n'?U.nperm:U.gperm,nm=k==='n'?'Bildirim izni':'Konum izni';
+if(st==='granted')return `<p class="sm" style="color:#7BE0A4">✓ ${nm} açık</p>`;
+if(st==='denied')return `<p class="sm" style="color:var(--gold)">${nm} kapalı. ${setPath(k==='n'?'Bildirimler':'Konum')}${IOSN&&k!=='n'?' › “Uygulamayı Kullanırken”':''} ile açabilirsin.</p>`+B('⚙ Telefon ayarlarını aç','appset',0,1);return ''}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)permCheck()});
 // Bildirim ayarı değişince ya da uygulama öne gelince planı yenile
 if(LN){document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&['np_on','np_pr','np_snd','dn_tog','finish'].includes(t.dataset.a))planNotes()});
 document.addEventListener('input',e=>{if(e.target.id==='before'||e.target.id==='dtime')planNotes()});

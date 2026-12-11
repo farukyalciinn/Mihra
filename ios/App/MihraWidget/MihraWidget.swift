@@ -203,7 +203,7 @@ struct VakitView: View {
                     }
                     if family == .systemLarge {
                         Spacer(minLength: 8)
-                        Text("“\(e.soz.0)”").font(.system(size: 15).italic()).foregroundColor(CREAM).lineLimit(5)
+                        Text("“\(e.soz.0)”").font(.system(size: 15).italic()).foregroundColor(CREAM).lineLimit(6).minimumScaleFactor(0.7)
                         Text(e.soz.1).font(.system(size: 11)).foregroundColor(GOLD)
                     }
                 }
@@ -271,7 +271,7 @@ struct SozView: View {
             Text(e.soz.0)
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Text("“\(e.soz.0)”").font(.system(size: 13).italic()).lineLimit(3).minimumScaleFactor(0.7)
+                Text("“\(e.soz.0)”").font(.system(size: 13).italic()).lineLimit(3).minimumScaleFactor(0.5)
                 Text(e.soz.1).font(.system(size: 10))
             }
         default:
