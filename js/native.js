@@ -23,7 +23,12 @@ list.push({id:i*10+j+1,title:'MİHRA · '+a,body:S.np.before?`${a} namazına ${S
 const t=S.dn.time.split(':'),at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+t[0],+t[1]);
 if(at>now)DN.forEach(([k],j)=>{if(!S.dn[k])return;const c=dailyContent(k,d);list.push({id:1000+i*10+j,title:c[0],body:c[1],largeBody:c[1],schedule:{at,allowWhileIdle:true},...nso(false)})});
 if(at>now&&S.dn.gun)dgOn(d).forEach((e,j)=>{const c=dgNote(e);list.push({id:2000+i*10+j,title:c[0],body:c[1],schedule:{at,allowWhileIdle:true},...nso(false)})})}
-if(list.length)await LN.schedule({notifications:list})}catch(e){}}
+// Destek bildirimleri: 09:00–22:30 arası 1,5 saatte bir bir ayet (iOS 64 bekleyen bildirim sınırına sığdığı kadar; her açılışta yenilenir)
+if(S.dn.destek){const cap=IOSN?64:300,vt=list.filter(n=>n.id<1000).map(n=>+n.schedule.at),ds=[];
+for(let i=0;i<PLAN_DAYS;i++)for(let k=0;k<10;k++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,9,k*90);if(at<=now||vt.some(t=>Math.abs(t-at)<20*6e4))continue;
+const a=AYET[(Math.floor(+at/54e5))%AYET.length];ds.push({id:3000+i*10+k,title:'MİHRA',body:a[0]+'\n'+a[1]+'\n'+a[2]+' · Sayfa '+a[3],largeBody:a[0]+'\n'+a[1]+'\n'+a[2]+' · Sayfa '+a[3],schedule:{at,allowWhileIdle:true},...nso(false)})}
+list.sort((p,q)=>p.schedule.at-q.schedule.at);list.push(...ds.slice(0,Math.max(0,cap-list.length)))}
+if(list.length)await LN.schedule({notifications:list.slice(0,IOSN?64:list.length)})}catch(e){}}
 // Bildirim izni + Android 12+ "Alarmlar ve hatırlatıcılar" izni (tam vaktinde gelmesi için)
 async function nativePerm(){try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
 U.nperm=p.display;if(p.display!=='granted'){R();toast('Bildirim izni kapalı. '+setPath('Bildirimler')+' bölümünden açabilirsin.');return}

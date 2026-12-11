@@ -1,6 +1,6 @@
 /* MİHRA service worker: uygulama kabuğunu önbelleğe alır, internet yokken de açılmasını sağlar.
    Dosya listesi değişince VERSION'ı artır. */
-const VERSION = 'mihra-v30';
+const VERSION = 'mihra-v31';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/data.js', 'js/core.js', 'js/vakitler.js', 'js/dinigun.js', 'js/kible.js', 'js/zikir.js', 'js/mezhep.js','js/kuran.js', 'js/tilavet.js', 'js/dualar-data.js', 'js/dualar.js',

@@ -22,7 +22,7 @@ const DGX={
 'Kurban Bayramı Arefesi':'Zilhicce’nin 9. günüdür; hacılar Arafat’ta vakfeye durur. Bu günün sabah namazından itibaren farz namazlardan sonra teşrik tekbirleri getirilir. Arefe günü orucu faziletlidir.',
 'Kurban Bayramı':'Hz. İbrahim’in Allah’a teslimiyetini anan bayramdır. Bayram namazı kılınır; durumu uygun olanlar kurban keser ve etini paylaşır. Teşrik tekbirleri bayramın 4. günü ikindi namazına kadar sürer.'};
 const DGM=[1,3,7,8,9,10,12],DGS={list:[]};
-if(S.dn&&S.dn.gun==null)S.dn.gun=true;
+if(S.dn&&S.dn.gun==null)S.dn.gun=true;if(S.dn&&S.dn.destek==null)S.dn.destek=true;
 const pdk=s=>{const p=s.split('-');return new Date(+p[2],+p[1]-1,+p[0])};
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
