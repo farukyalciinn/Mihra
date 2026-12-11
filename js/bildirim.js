@@ -19,7 +19,8 @@ async function showNote(title,body){if(!('Notification' in window)||Notification
 try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r){await r.showNotification(title,{body,icon:'icons/icon-192.png',lang:'tr',tag:title});return true}}catch(e){}
 try{new Notification(title,{body});return true}catch(e){return false}}
 // Ezan yalnızca vakit girdiğinde çalar; hatırlatma ve günlük içerikte kısa melodi çalar
-function fire(title,body,vakit){toast(title+' — '+body);playSound(S.np.sound==='ezan'&&!(vakit&&!S.np.before)?'melodi':S.np.sound);buzz(S.np.vib);if(!NATIVE)showNote(title,body)}
+// Uygulamada bildirim izni varsa sesi telefonun kendi bildirimi çalar (uygulama açıkken de); burada yalnız yazı gösterilir
+function fire(title,body,vakit){toast(title+' — '+body);if(NATIVE&&LN&&U.nperm==='granted')return;playSound(S.np.sound==='ezan'&&!(vakit&&!S.np.before)?'melodi':S.np.sound);buzz(S.np.vib);if(!NATIVE)showNote(title,body)}
 const FIRED={};
 function tick2(){const d=new Date(),sec=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),day=d.toDateString();
 if(T.day&&T.day!==dkey(d)&&T.status!=='loading'&&!pickDay())loadTimes();
