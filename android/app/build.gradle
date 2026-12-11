@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Google Play yükleme anahtarı: repo dışında (C:/Users/FARUK/mihra-anahtar/key.properties). Yoksa imzasız derlenir.
+    def kp = new Properties(), kf = new File(System.getProperty('user.home'), 'mihra-anahtar/key.properties')
+    if (kf.exists()) kf.withInputStream { kp.load(it) }
+    signingConfigs {
+        release {
+            if (kf.exists()) {
+                storeFile file(kp['storeFile']); storePassword kp['storePassword']
+                keyAlias kp['keyAlias']; keyPassword kp['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
+            if (kf.exists()) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
