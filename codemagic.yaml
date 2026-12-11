@@ -13,8 +13,11 @@ workflows:
       app_store_connect: revora_asc
     environment:
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.farukyalcin.mihra
+        provisioning_profiles:
+          - mihra_appstore_profile
+          - mihra_widget_appstore_profile
+        certificates:
+          - revore_distribution
       vars:
         APP_ID: com.farukyalcin.mihra
         XCODE_PROJECT: ios/App/App.xcodeproj
