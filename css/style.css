@@ -97,7 +97,7 @@ button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;wi
 .dgd{font-size:14px;line-height:1.5;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;margin:6px 0 8px}
 
 /* Sesli Kur’an */
-.qbar{display:flex;gap:8px;align-items:center}.qbar .btn{flex:0 0 auto;min-width:120px}.qbar select{flex:1;min-width:0}
+.qbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-bottom:10px}.qbar>*{width:100%;min-width:0;min-height:52px;margin:0;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qbar select{border-radius:14px;padding:0 12px;font-size:16px;font-weight:700;text-align:center;text-align-last:center}.qbar .pill{border-radius:14px;font-size:16px;font-weight:700;padding:0 10px}
 .ay .hd{align-items:center}.ayp{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--gold);font-size:13px;cursor:pointer}
 .ay.on{box-shadow:0 0 0 3px var(--gold);background:#F3EBD6}
 

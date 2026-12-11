@@ -2,7 +2,7 @@
    Ses ve kelime zamanlamaları Quran.com'dan (api.quran.com) anlık alınır; uygulamaya gömülmez.
    Her ayet ayrı ses dosyasıdır: okuma, hoca değişse de tam istenen ayetten başlar
    (saatlerce süren tek sure dosyasında saniyeye atlamak iPhone'da şaşabiliyordu). */
-const QRS=[[7,'Mişari Raşid el-Afasi'],[6,'Mahmud Halil el-Husari'],[9,'Muhammed Sıddık el-Minşavi']];
+const QRS=[[7,'Mişari Raşid el-Afasi','Afasi'],[6,'Mahmud Halil el-Husari','Husari'],[9,'Muhammed Sıddık el-Minşavi','Minşavi']];
 const qr=()=>QRS.find(r=>r[0]===+S.qr)||QRS[0];
 const QT={};
 const QP={on:false,pz:false,a:null,c:0,v:0,w:0,mode:'',tm:null,cur:null,o:{},tok:0,raf:0,dua:-1};
@@ -72,5 +72,6 @@ function qMedia(){if(!('mediaSession' in navigator))return;try{navigator.mediaSe
 navigator.mediaSession.setActionHandler('pause',qToggle);navigator.mediaSession.setActionHandler('play',qToggle);
 navigator.mediaSession.setActionHandler('nexttrack',()=>{if(QP.tm&&QP.tm[QP.v+1])qStart(QP.c,QP.v+1,Object.assign({},QP.o,{nobas:true,w:0}))});
 navigator.mediaSession.setActionHandler('previoustrack',()=>qStart(QP.c,Math.max(1,QP.v-1),Object.assign({},QP.o,{nobas:true,w:0})))}catch(e){}}
-const qBarHTML=()=>`<div class="qbar"><button class="btn" id="qpb" data-a="qtog">${QP.on?'⏸ Duraklat':QP.pz?'▶ Devam et':'▶ Dinle'}</button><select id="qrs" aria-label="Okuyucu">${QRS.map(r=>`<option value="${r[0]}"${qr()[0]===r[0]?' selected':''}>${esc(r[1])}</option>`).join('')}</select></div><div class="row" style="justify-content:center">${P(S.qauto?'🔁 Otomatik oku: Açık':'🔁 Otomatik oku: Kapalı',!!S.qauto,'qauto')}</div><p class="sm mint c" style="margin:0">${S.qauto?'Sen durdurana kadar sayfa sayfa okumaya devam eder; Nâs’tan sonra Fâtiha’ya döner.':'Kapalıyken bu sayfanın sonunda durur.'}</p>`;
+// Üst satır: Dinle + Otomatik oku · alt satır: Okuyucu + Meal
+const qBarHTML=()=>`<div class="qbar"><button class="btn" id="qpb" data-a="qtog">${QP.on?'⏸ Duraklat':QP.pz?'▶ Devam et':'▶ Dinle'}</button>${P(S.qauto?'Otomatik: Açık':'Otomatik: Kapalı',!!S.qauto,'qauto')}</div><div class="qbar"><select id="qrs" aria-label="Okuyucu">${QRS.map(r=>`<option value="${r[0]}"${qr()[0]===r[0]?' selected':''}>${esc(r[2])}</option>`).join('')}</select>${P(S.meal?'Meal: Açık':'Meal: Kapalı',S.meal,'meal')}</div><p class="sm mint c" style="margin:0">${S.qauto?'Otomatik açık: sen durdurana kadar sayfa sayfa okur; Nâs’tan sonra Fâtiha’ya döner.':'Otomatik kapalı: bu sayfanın sonunda durur.'}</p>`;
 document.addEventListener('change',e=>{if(e.target.id==='qrs'){S.qr=+e.target.value;save();if(QP.on)qStart(QP.c,QP.v,Object.assign({},QP.o,{nobas:QP.mode!=='bas',w:0}));else if(QP.pz)qStop()}});
