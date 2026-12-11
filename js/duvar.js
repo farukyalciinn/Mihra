@@ -16,7 +16,7 @@ const refOf=s=>{const m=/(\d+):(\d+)/.exec(s||'');return m?m[1]+':'+m[2]:''};
 const lbl=s=>s[1]+(PAGES[refOf(s[1])]?' · Sayfa '+PAGES[refOf(s[1])]:'');
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(e){try{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(x){return false}}}
-const wallCanvas=`<canvas id="wall" style="width:min(62vw,240px);height:auto;border-radius:22px;display:block;margin:6px auto;border:1px solid #355C4D"></canvas>`;
+const wallCanvas=`<canvas id="wall" style="width:min(68%,240px);height:auto;border-radius:22px;display:block;margin:6px auto;border:1px solid #355C4D"></canvas>`;
 function wizSteps(){const s=soz();return [
 {t:'Duvar kağıdını hazırla',d:'Zemin rengini seçip duvar kağıdını kaydet.',b:wallCanvas+`<div class="opts">${P('Zümrüt',U.wst==='zumrut','wst','zumrut')}${P('Siyah',U.wst==='siyah','wst','siyah')}</div>`+B('📥 Kaydet / paylaş','wsave')},
 {t:'Duvar kağıdı olarak ayarla',d:'Galeri veya Fotoğraflar’da resmi aç → ⋮ menüsü → Duvar kağıdı olarak ayarla.',b:''},

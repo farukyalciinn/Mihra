@@ -40,6 +40,7 @@ case 'np_on':S.np.on=!S.np.on;save();return go();
 case 'np_pr':S.np.list[v]=!S.np.list[v];save();return go();
 case 'np_snd':S.np.sound=v;save();playSound(v);return go();
 case 'ezanfull':if(U.ezp)ezanStop();else ezanPlay(1);return go();
+case 'olcek':S.olcek=+v;save();olcekUygula();return go();
 case 'np_vib':S.np.vib=v;save();buzz(v);return go();
 case 'dn_tog':S.dn[v]=!S.dn[v];save();return go();
 case 'autoloc':locate();return;
