@@ -118,3 +118,4 @@ button.dgn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;wi
 .ayref{margin:6px 0 0;font-size:12px;font-weight:600;color:var(--ink);opacity:.75}
 .wgs{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.wgs .bd{flex:none}.wgs p{margin:2px 0 0}
 .inner a:not(.btn),.panel:not(.dark) a:not(.btn){color:#0B5A40;font-weight:700;text-decoration:underline;word-break:break-word}
+.gstep{min-height:300px}

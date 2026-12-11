@@ -8,6 +8,8 @@ else h=`<div class="header"><div><div class="brand">MİHRA</div><span class="min
 const el0=$('#el'),est=el0?el0.scrollTop:0;$('#app').innerHTML=h;const el1=$('#el');if(el1)el1.scrollTop=est;const sh=$('#sheet'),on=U.settings&&U.stage===3;if(on){const sst=sh.scrollTop;sh.innerHTML='<div class="shin"><div class="hd"><span class="brand" style="font-size:24px">Ayarlar</span><button class="icon" data-a="settings" aria-label="Kapat" style="font-size:20px;width:48px;height:48px;border-radius:50%">✕</button></div>'+vSet()+'</div>';sh.scrollTop=sst;if(U.stab==='Widget'){WS=slot();drawWall($('#wall'),U.wst)}}sh.classList.toggle('open',on);const rd=$('#reader'),ron=U.reader>0&&U.stage===3;if(ron){const rs=rd.scrollTop,same=rd.dataset.n===String(U.reader);rd.innerHTML=readerHTML();rd.scrollTop=same?rs:0;rd.dataset.n=U.reader}rd.classList.toggle('open',ron);const t=$('#tabs');t.style.display=U.stage===3?'block':'none';
 t.firstElementChild.innerHTML=[['Vakitler','🕒'],['Kıble','🧭'],['Zikir','📿'],['Kur’an','📖'],['Öğren','🎓']].map(([n,i])=>`<button class="${U.tab===n?'on':''}" data-a="tab" data-v="${n}"><i>${i}</i>${n}</button>`).join('');scrollTo(0,y)}
 
+// Rehber adım kartının üstü ekranda değilse oraya kaydır (düğmeler hep aynı yerde görünür)
+function gView(){const g=$('.gstep');if(!g)return;const r=g.getBoundingClientRect();if(r.top<70||r.top>innerHeight*0.5)scrollTo({top:scrollY+r.top-80,behavior:'smooth'})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;const go=top=>{R();if(top)scrollTo(0,0)};
 const Z=()=>S.zikir==='Esmaül Hüsna'?'E:'+ESMA[S.esma||0][1]:S.zikir,cnt=()=>S.counts[Z()]||0;
 switch(a){
@@ -51,8 +53,8 @@ case 'guide':U.guide=!U.guide;return go();
 case 'gpart':U.gpart=+v;U.gstep=0;U.gopen=false;return go();
 case 'gmode':U.gmode=v;U.gstep=0;U.gopen=false;return go();
 case 'goku':U.gopen=!U.gopen;return go();
-case 'gprev':U.gstep=Math.max(0,U.gstep-1);U.gopen=false;return go();
-case 'gnext':{const n=nextP();const pt=n&&rk(n.name)[U.gpart];if(!pt)return;const N=genSteps(pt[2],pt[1],U.gmode).length;if(U.gstep>=N-1){U.guide=false;U.gstep=0;toast('Bu namazın adımlarını tamamladın. Allah kabul etsin.');return go()}U.gstep++;U.gopen=false;return go()}
+case 'gprev':U.gstep=Math.max(0,U.gstep-1);U.gopen=false;go();return gView();
+case 'gnext':{const n=nextP();const pt=n&&rk(n.name)[U.gpart];if(!pt)return;const N=genSteps(pt[2],pt[1],U.gmode).length;if(U.gstep>=N-1){U.guide=false;U.gstep=0;toast('Bu namazın adımlarını tamamladın. Allah kabul etsin.');return go()}U.gstep++;U.gopen=false;go();return gView()}
 case 'vrow':U.vopen=U.vopen===v?'':v;return go();
 case 'dgall':U.dg=!U.dg;U.dgo=null;return go();
 case 'dgo':U.dgo=U.dgo===v?null:v;return go();
